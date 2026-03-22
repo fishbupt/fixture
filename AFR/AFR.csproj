@@ -1,0 +1,686 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{D75CD8FD-2016-4C2E-8F95-30A2CFDE0239}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AFR</RootNamespace>
+    <AssemblyName>AFR</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CmnPlot" />
+    <Reference Include="MathNet.Numerics" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdvancedFixturedDutCharacterization.cs" />
+    <Compile Include="AdvancedOnePortCharacterization.cs" />
+    <Compile Include="AdvancedTwoPortsThruCharacterization.cs" />
+    <Compile Include="AFRBatchCase.cs" />
+    <Compile Include="AFRBatchFixturedDUTFile.cs" />
+    <Compile Include="AFRBatchFixtureStandardFile.cs" />
+    <Compile Include="AFRBatchProcess.cs" />
+    <Compile Include="AFRBatchProcessSettings.cs" />
+    <Compile Include="AFRCfg\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AFRCfg\OnePortCharSettings.cs" />
+    <Compile Include="AFRCfg\TabGeneral.xaml.cs">
+      <DependentUpon>TabGeneral.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AFRCfg\TabOnePortCharacterization.xaml.cs">
+      <DependentUpon>TabOnePortCharacterization.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AFRCfg\TabTwoPortsCharacterization.xaml.cs">
+      <DependentUpon>TabTwoPortsCharacterization.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AFRCfg\TwoPortsCharSettings.cs" />
+    <Compile Include="AFRCfg\ValidationRealBetweenZeroOne.cs" />
+    <Compile Include="AFRCfg\ValidationRealNumber.cs" />
+    <Compile Include="AFRDifferentialWorker.cs" />
+    <Compile Include="AFRDUTGate.cs" />
+    <Compile Include="AFRSingleEndedWorker.cs" />
+    <Compile Include="AFRUserPreset.cs" />
+    <Compile Include="AFRWorker.cs" />
+    <Compile Include="AFRWorkerDiff1Port.cs" />
+    <Compile Include="AFRWorkerDiff2Port.cs" />
+    <Compile Include="AFRWorkerSE1Port.cs" />
+    <Compile Include="AFRWorkerSE2Port.cs" />
+    <Compile Include="AgilentPNA835x\Application.cs" />
+    <Compile Include="AgilentPNA835x\FOM.cs" />
+    <Compile Include="AgilentPNA835x\FOMRange.cs" />
+    <Compile Include="AgilentPNA835x\Gating.cs" />
+    <Compile Include="AgilentPNA835x\IApplication.cs" />
+    <Compile Include="AgilentPNA835x\IApplication10.cs" />
+    <Compile Include="AgilentPNA835x\IApplication11.cs" />
+    <Compile Include="AgilentPNA835x\IApplication12.cs" />
+    <Compile Include="AgilentPNA835x\IApplication13.cs" />
+    <Compile Include="AgilentPNA835x\IApplication14.cs" />
+    <Compile Include="AgilentPNA835x\IApplication15.cs" />
+    <Compile Include="AgilentPNA835x\IApplication16.cs" />
+    <Compile Include="AgilentPNA835x\IApplication17.cs" />
+    <Compile Include="AgilentPNA835x\IApplication18.cs" />
+    <Compile Include="AgilentPNA835x\IApplication19.cs" />
+    <Compile Include="AgilentPNA835x\IApplication2.cs" />
+    <Compile Include="AgilentPNA835x\IApplication20.cs" />
+    <Compile Include="AgilentPNA835x\IApplication21.cs" />
+    <Compile Include="AgilentPNA835x\IApplication3.cs" />
+    <Compile Include="AgilentPNA835x\IApplication4.cs" />
+    <Compile Include="AgilentPNA835x\IApplication5.cs" />
+    <Compile Include="AgilentPNA835x\IApplication6.cs" />
+    <Compile Include="AgilentPNA835x\IApplication7.cs" />
+    <Compile Include="AgilentPNA835x\IApplication8.cs" />
+    <Compile Include="AgilentPNA835x\IApplication9.cs" />
+    <Compile Include="AgilentPNA835x\IBalancedTopology.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager2.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager3.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager4.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager5.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager6.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager7.cs" />
+    <Compile Include="AgilentPNA835x\ICalManager8.cs" />
+    <Compile Include="AgilentPNA835x\ICalSet.cs" />
+    <Compile Include="AgilentPNA835x\ICalSet2.cs" />
+    <Compile Include="AgilentPNA835x\ICalSet3.cs" />
+    <Compile Include="AgilentPNA835x\ICalSet4.cs" />
+    <Compile Include="AgilentPNA835x\ICalSets.cs" />
+    <Compile Include="AgilentPNA835x\IChannel.cs" />
+    <Compile Include="AgilentPNA835x\IChannel10.cs" />
+    <Compile Include="AgilentPNA835x\IChannel11.cs" />
+    <Compile Include="AgilentPNA835x\IChannel12.cs" />
+    <Compile Include="AgilentPNA835x\IChannel13.cs" />
+    <Compile Include="AgilentPNA835x\IChannel14.cs" />
+    <Compile Include="AgilentPNA835x\IChannel15.cs" />
+    <Compile Include="AgilentPNA835x\IChannel16.cs" />
+    <Compile Include="AgilentPNA835x\IChannel2.cs" />
+    <Compile Include="AgilentPNA835x\IChannel3.cs" />
+    <Compile Include="AgilentPNA835x\IChannel4.cs" />
+    <Compile Include="AgilentPNA835x\IChannel5.cs" />
+    <Compile Include="AgilentPNA835x\IChannel6.cs" />
+    <Compile Include="AgilentPNA835x\IChannel7.cs" />
+    <Compile Include="AgilentPNA835x\IChannel8.cs" />
+    <Compile Include="AgilentPNA835x\IChannel9.cs" />
+    <Compile Include="AgilentPNA835x\IChannels.cs" />
+    <Compile Include="AgilentPNA835x\IChannels2.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing2.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing3.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing4.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing5.cs" />
+    <Compile Include="AgilentPNA835x\IFixturing6.cs" />
+    <Compile Include="AgilentPNA835x\IFOM.cs" />
+    <Compile Include="AgilentPNA835x\IFOMRange.cs" />
+    <Compile Include="AgilentPNA835x\IGainCompression.cs" />
+    <Compile Include="AgilentPNA835x\IGating.cs" />
+    <Compile Include="AgilentPNA835x\IGating2.cs" />
+    <Compile Include="AgilentPNA835x\IIMSpectrum.cs" />
+    <Compile Include="AgilentPNA835x\IMarker.cs" />
+    <Compile Include="AgilentPNA835x\IMeasurement.cs" />
+    <Compile Include="AgilentPNA835x\IMeasurement2.cs" />
+    <Compile Include="AgilentPNA835x\IMeasurements.cs" />
+    <Compile Include="AgilentPNA835x\INAWindow.cs" />
+    <Compile Include="AgilentPNA835x\INAWindows.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure2.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure3.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure4.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure5.cs" />
+    <Compile Include="AgilentPNA835x\INoiseFigure6.cs" />
+    <Compile Include="AgilentPNA835x\IScpiStringParser.cs" />
+    <Compile Include="AgilentPNA835x\ISweptIMD.cs" />
+    <Compile Include="AgilentPNA835x\ITrace.cs" />
+    <Compile Include="AgilentPNA835x\ITransform.cs" />
+    <Compile Include="AgilentPNA835x\ITransform2.cs" />
+    <Compile Include="AgilentPNA835x\Measurements.cs" />
+    <Compile Include="AgilentPNA835x\NA4PortEmbedNetworkMode.cs" />
+    <Compile Include="AgilentPNA835x\NA4PortEmbedTopology.cs" />
+    <Compile Include="AgilentPNA835x\NAAverageMode.cs" />
+    <Compile Include="AgilentPNA835x\NACalType.cs" />
+    <Compile Include="AgilentPNA835x\NADataFormat.cs" />
+    <Compile Include="AgilentPNA835x\NADataStore.cs" />
+    <Compile Include="AgilentPNA835x\NADUTTopology.cs" />
+    <Compile Include="AgilentPNA835x\NAFixturing2PdeembedCkt.cs" />
+    <Compile Include="AgilentPNA835x\NAMarkerFormat.cs" />
+    <Compile Include="AgilentPNA835x\NATransformMode.cs" />
+    <Compile Include="AgilentPNA835x\NAWindows.cs" />
+    <Compile Include="AgilentPNA835x\_INetworkAnalyzerEvents.cs" />
+    <Compile Include="AgilentPNA835x\_INetworkAnalyzerEvents_Event.cs" />
+    <Compile Include="AutoFixtureRemoval.cs" />
+    <Compile Include="AutoPortExtConfig.cs" />
+    <Compile Include="BalThruDataArgs.cs" />
+    <Compile Include="Batched1PortAFR.cs" />
+    <Compile Include="BatchedAFR.cs" />
+    <Compile Include="BatchedAFRCfg.cs" />
+    <Compile Include="BatchedDiff2PortAFR.cs" />
+    <Compile Include="CalculatedFixtureCharacteristics.cs" />
+    <Compile Include="CalculatedFixtureCharacteristicsCollection.cs" />
+    <Compile Include="CalibrationReferenceZ0Option.cs" />
+    <Compile Include="CharacterizationMethod.cs" />
+    <Compile Include="CharacterizationMethodExtension.cs" />
+    <Compile Include="CharacterizeUsingThruArgs.cs" />
+    <Compile Include="Class0.cs" />
+    <Compile Include="Class7.cs" />
+    <Compile Include="Class8.cs" />
+    <Compile Include="ClassesExtensions.cs" />
+    <Compile Include="ComplexData.cs" />
+    <Compile Include="ComplexDataArray.cs" />
+    <Compile Include="DCExtrapolateMethod.cs" />
+    <Compile Include="DCExtrapolationMethod.cs" />
+    <Compile Include="DeembedArgs.cs" />
+    <Compile Include="DeembedFromWhereOption.cs" />
+    <Compile Include="DeembedPltsFile.cs" />
+    <Compile Include="DeembedPltsFileScpiEventArgs.cs" />
+    <Compile Include="DeembedPltsFilesEventArgs.cs" />
+    <Compile Include="DeembedPorts.cs" />
+    <Compile Include="DifferentialFixtureData.cs" />
+    <Compile Include="DifferentialFixtureDataCollection.cs" />
+    <Compile Include="DutPnaPortMap.cs" />
+    <Compile Include="DutTopology.cs" />
+    <Compile Include="ExponentialWindow.cs" />
+    <Compile Include="FixtureDifferentialMultiportStandarnd.cs" />
+    <Compile Include="FixtureDifferentialReflectStandard.cs" />
+    <Compile Include="FixtureDifferentialThruStandard.cs" />
+    <Compile Include="FixtureFilePortOrientationOption.cs" />
+    <Compile Include="FixtureNames.cs" />
+    <Compile Include="FixtureNamesExtension.cs" />
+    <Compile Include="FixtureSingleEndedMultiportStandard.cs" />
+    <Compile Include="FixtureSingleEndedReflectStandard.cs" />
+    <Compile Include="FixtureSingleEndedThruStandard.cs" />
+    <Compile Include="FixturesNumberOption.cs" />
+    <Compile Include="FixtureStandard.cs" />
+    <Compile Include="FixtureStandardCollection.cs" />
+    <Compile Include="FixtureStandardDataOption.cs" />
+    <Compile Include="GateInformation.cs" />
+    <Compile Include="GatingAlgorithm.cs" />
+    <Compile Include="GetOpenedPltsFilesEventArgs.cs" />
+    <Compile Include="GetPltsFileScpiEventArgs.cs" />
+    <Compile Include="IAutoFixtureRemoval.cs" />
+    <Compile Include="ImpedanceMethod.cs" />
+    <Compile Include="ImpedanceProfile.cs" />
+    <Compile Include="InsertionLossFitting.cs" />
+    <Compile Include="InsertionLossFittingHighFreqs.cs" />
+    <Compile Include="InsertionLossFittingLowFreqs.cs" />
+    <Compile Include="KaiserWindow.cs" />
+    <Compile Include="NPortStandardTypes.cs" />
+    <Compile Include="OnePortAfrGatingPositionMode.cs" />
+    <Compile Include="OnePortCharacterizationArgs.cs" />
+    <Compile Include="OnePortCharacterizationGating.cs" />
+    <Compile Include="OnePortCharacterizationInsertionLossFitting.cs" />
+    <Compile Include="OnePortCharacterizationInsertionLossFittingHighFreqs.cs" />
+    <Compile Include="OnePortCharacterizationInsertionLossFittingLowFreqs.cs" />
+    <Compile Include="OnePortCharGateStartStop.cs" />
+    <Compile Include="OnePortGatingSettings.cs" />
+    <Compile Include="PLTS\ComplexData.cs" />
+    <Compile Include="PLTS\ComplexDataArray.cs" />
+    <Compile Include="PLTS\FilerHelpers.cs" />
+    <Compile Include="PLTS\Kaiser.cs" />
+    <Compile Include="PnaCalSet.cs" />
+    <Compile Include="PnaChannel.cs" />
+    <Compile Include="PnaCom.cs" />
+    <Compile Include="PnaDUTTopology.cs" />
+    <Compile Include="PnaSession.cs" />
+    <Compile Include="PortRemapSetting.cs" />
+    <Compile Include="PortRotation.cs" />
+    <Compile Include="PortsOutputInputSignalModes.cs" />
+    <Compile Include="PresetCalRefZ0Option.cs" />
+    <Compile Include="PresetCorrectionMethod.cs" />
+    <Compile Include="PresetDataFileTypes.cs" />
+    <Compile Include="PresetFixtureOption.cs" />
+    <Compile Include="PresetFixturePortOrientation.cs" />
+    <Compile Include="PresetGateType.cs" />
+    <Compile Include="PresetGatingAlgorithm.cs" />
+    <Compile Include="PresetImpedanceMethod.cs" />
+    <Compile Include="PresetOnePortGatingMode.cs" />
+    <Compile Include="PresetThruTypesBetweenFixtures.cs" />
+    <Compile Include="PresetWindowCoeffType.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RemapPortsArgs.cs" />
+    <Compile Include="RenormalizePortImpedance.cs" />
+    <Compile Include="RunningModeOption.cs" />
+    <Compile Include="ScpiAfr.cs" />
+    <Compile Include="SeThruDataArgs.cs" />
+    <Compile Include="SetPltsSystemZ0EventArgs.cs" />
+    <Compile Include="SetPltsSystemZ0ScpiEventArgs.cs" />
+    <Compile Include="SingleEndedFixtureData.cs" />
+    <Compile Include="SingleEndedFixtureDataCollection.cs" />
+    <Compile Include="StandardNames.cs" />
+    <Compile Include="StandardTypes.cs" />
+    <Compile Include="StandardTypesExtension.cs" />
+    <Compile Include="TDMath.cs" />
+    <Compile Include="TDomainSettings.cs" />
+    <Compile Include="TDWindow.cs" />
+    <Compile Include="ThruTypesBetweenFixtures.cs" />
+    <Compile Include="TimeDomain.cs" />
+    <Compile Include="TimeDomainDistanceFormat.cs" />
+    <Compile Include="TimeDomainGating.cs" />
+    <Compile Include="TimeDomainResponseType.cs" />
+    <Compile Include="TimeDomainTransformMode.cs" />
+    <Compile Include="TimeDomainWindowMode.cs" />
+    <Compile Include="TimeDomainWindowType.cs" />
+    <Compile Include="TimeSetup.cs" />
+    <Compile Include="UI\AdvancedFixtureCharacterizationConfig.cs" />
+    <Compile Include="UI\ConfirmConnectivityWindow.xaml.cs">
+      <DependentUpon>ConfirmConnectivityWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ConverterEnumBoolean.cs" />
+    <Compile Include="UI\ConverterOR.cs" />
+    <Compile Include="UI\DeembedCalSetItem.cs" />
+    <Compile Include="UI\DeembedChannel.cs" />
+    <Compile Include="UI\DelegateCommand.cs" />
+    <Compile Include="UI\Illustration2XThru.xaml.cs">
+      <DependentUpon>Illustration2XThru.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationDeembedding.xaml.cs">
+      <DependentUpon>IllustrationDeembedding.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationDeembeddingPLTS.xaml.cs">
+      <DependentUpon>IllustrationDeembeddingPLTS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationDut.xaml.cs">
+      <DependentUpon>IllustrationDut.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureA.xaml.cs">
+      <DependentUpon>IllustrationFixtureA.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureAmirror.xaml.cs">
+      <DependentUpon>IllustrationFixtureAmirror.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureATA.xaml.cs">
+      <DependentUpon>IllustrationFixtureATA.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureATB.xaml.cs">
+      <DependentUpon>IllustrationFixtureATB.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureB.xaml.cs">
+      <DependentUpon>IllustrationFixtureB.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureBmirror.xaml.cs">
+      <DependentUpon>IllustrationFixtureBmirror.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureBTB.xaml.cs">
+      <DependentUpon>IllustrationFixtureBTB.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixturedDut.xaml.cs">
+      <DependentUpon>IllustrationFixturedDut.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixturedMeasurement.xaml.cs">
+      <DependentUpon>IllustrationFixturedMeasurement.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureFilePortOrientation.xaml.cs">
+      <DependentUpon>IllustrationFixtureFilePortOrientation.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IllustrationFixtureThruPorts.xaml.cs">
+      <DependentUpon>IllustrationFixtureThruPorts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ImpedanceIteratorHelper.cs" />
+    <Compile Include="UI\MessageBoxEx.xaml.cs">
+      <DependentUpon>MessageBoxEx.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SaveSParamFileDialog.cs" />
+    <Compile Include="UI\ScrollFixtureA1B16Chars.cs" />
+    <Compile Include="UI\UCtrlCalculatedFixtureChar.xaml.cs">
+      <DependentUpon>UCtrlCalculatedFixtureChar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UCtrlCfgPna2PortsDeembedding.xaml.cs">
+      <DependentUpon>UCtrlCfgPna2PortsDeembedding.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UCtrlCfgPna4PortsDeembedding.cs" />
+    <Compile Include="UI\UCtrlMeasureStd.xaml.cs">
+      <DependentUpon>UCtrlMeasureStd.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UCtrlNPortsLoadMeasure.xaml.cs">
+      <DependentUpon>UCtrlNPortsLoadMeasure.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UCtrlNPortsSelectedStds.xaml.cs">
+      <DependentUpon>UCtrlNPortsSelectedStds.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UCtrlSelectStd.xaml.cs">
+      <DependentUpon>UCtrlSelectStd.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ValidateNonNegativeReal.cs" />
+    <Compile Include="UI\ValidatePositiveReal.cs" />
+    <Compile Include="UI\WindowExtensions.cs" />
+    <Compile Include="UI\WizardTab1.xaml.cs">
+      <DependentUpon>WizardTab1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardTab2.xaml.cs">
+      <DependentUpon>WizardTab2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardTab3.xaml.cs">
+      <DependentUpon>WizardTab3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardTab4.xaml.cs">
+      <DependentUpon>WizardTab4.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardTab5.xaml.cs">
+      <DependentUpon>WizardTab5.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardTab6.xaml.cs">
+      <DependentUpon>WizardTab6.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WizardWindow.xaml.cs">
+      <DependentUpon>WizardWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndBatchedAFR.xaml.cs">
+      <DependentUpon>WndBatchedAFR.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndBrowseCalSet.xaml.cs">
+      <DependentUpon>WndBrowseCalSet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndBrowseFolderAndFileBaseName.xaml.cs">
+      <DependentUpon>WndBrowseFolderAndFileBaseName.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndConnectPNA.xaml.cs">
+      <DependentUpon>WndConnectPNA.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndKeyPad.xaml.cs">
+      <DependentUpon>WndKeyPad.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndMeasure.xaml.cs">
+      <DependentUpon>WndMeasure.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndMeasureImpedance.xaml.cs">
+      <DependentUpon>WndMeasureImpedance.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndNewNameOfDeembeddedCalSet.xaml.cs">
+      <DependentUpon>WndNewNameOfDeembeddedCalSet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndProcessingDialog.xaml.cs">
+      <DependentUpon>WndProcessingDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndRemapPorts.xaml.cs">
+      <DependentUpon>WndRemapPorts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndTransPortZBeforeSaveFixtureFiles.xaml.cs">
+      <DependentUpon>WndTransPortZBeforeSaveFixtureFiles.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndUserPreset.xaml.cs">
+      <DependentUpon>WndUserPreset.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndWaitingForImpIteration.xaml.cs">
+      <DependentUpon>WndWaitingForImpIteration.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WndWaitWorkDone.xaml.cs">
+      <DependentUpon>WndWaitWorkDone.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Wpf32Window.cs" />
+    <Compile Include="UseFixtureNPortsStd.cs" />
+    <Compile Include="UseFixtureNPortsStdCollection.cs" />
+    <Compile Include="UseFixtureOpenShortStd.cs" />
+    <Compile Include="UseFixtureOpenShortStdCollection.cs" />
+    <Compile Include="UserPresetAdvancedConfiguration.cs" />
+    <Compile Include="UserPresetDescribeFixture.cs" />
+    <Compile Include="UserPresetGeneralConfig.cs" />
+    <Compile Include="UserPresetMeasureStandards.cs" />
+    <Compile Include="UserPresetOnePortCharacterization.cs" />
+    <Compile Include="UserPresetRemoveFixture.cs" />
+    <Compile Include="UserPresetSaveFixture.cs" />
+    <Compile Include="UserPresetSpecifyStandards.cs" />
+    <Compile Include="UserPresetTwoPortsCharacterization.cs" />
+    <Compile Include="UserSettings.cs" />
+    <Compile Include="UserSettingsDescribeFixture.cs" />
+    <Compile Include="UserSettingsMeasureStandards.cs" />
+    <Compile Include="UserSettingsMisc.cs" />
+    <Compile Include="UserSettingsRemoveFixture.cs" />
+    <Compile Include="UserSettingsSaveFixture.cs" />
+    <Compile Include="UserSettingsSpecifyStandards.cs" />
+    <Compile Include="UserSettingsTweaks.cs" />
+    <Compile Include="UtilityGroup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AFR.DataProcess\AFR.DataProcess.csproj">
+      <Project>{d75cd8fd-2016-4c2e-8f95-30a2cfde023b}</Project>
+      <Name>AFR.DataProcess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AFR.Data\AFR.Data.csproj">
+      <Project>{d75cd8fd-2016-4c2e-8f95-30a2cfde023a}</Project>
+      <Name>AFR.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="AFRCfg\MainWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AFRCfg\TabGeneral.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AFRCfg\TabOnePortCharacterization.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AFRCfg\TabTwoPortsCharacterization.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ConfirmConnectivityWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Illustration2XThru.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationDeembedding.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationDeembeddingPLTS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationDut.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureA.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureAmirror.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureATA.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureATB.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureB.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureBmirror.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureBTB.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixturedDut.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixturedMeasurement.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureFilePortOrientation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\IllustrationFixtureThruPorts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\MessageBoxEx.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\uctrcfgpna4portsdeembedding.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlCalculatedFixtureChar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlCfgPna2PortsDeembedding.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlMeasureStd.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlNPortsLoadMeasure.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlNPortsSelectedStds.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UCtrlSelectStd.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab1.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab3.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab4.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab5.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardTab6.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WizardWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndBatchedAFR.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndBrowseCalSet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndBrowseFolderAndFileBaseName.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndConnectPNA.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndKeyPad.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndMeasure.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndMeasureImpedance.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndNewNameOfDeembeddedCalSet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndProcessingDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndRemapPorts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndTransPortZBeforeSaveFixtureFiles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndUserPreset.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndWaitingForImpIteration.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\WndWaitWorkDone.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="ui\images\afrcfg.png" />
+    <Resource Include="ui\images\check.png" />
+    <Resource Include="ui\images\keypad.png" />
+    <Resource Include="ui\images\messagebox_information_32x32.png" />
+    <Resource Include="ui\images\messagebox_question_32x32.png" />
+    <Resource Include="ui\images\messagebox_stop_32x32.png" />
+    <Resource Include="ui\images\messagebox_warning_32x32.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,73 @@
+<UserControl
+	x:Class="AFR.UI.IllustrationFixturedMeasurement" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:src="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	FontSize="14">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				TargetType="{x:Type Grid}"
+				x:Key="{x:Type Grid}" />
+			<Style
+				TargetType="{x:Type StackPanel}"
+				x:Key="{x:Type StackPanel}" />
+			<Style
+				TargetType="{x:Type TextBlock}"
+				x:Key="{x:Type TextBlock}" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<StackPanel
+		VerticalAlignment="Center"
+		HorizontalAlignment="Center">
+		<!--未知连接 ID：1-->
+		<src:IllustrationFixturedDut
+			Name="lane1"
+			Height="44" />
+		<!--未知连接 ID：2-->
+		<Grid
+			Name="brokenLane"
+			Margin="0,1,0,0">
+			<!--未知连接 ID：3-->
+			<src:IllustrationFixturedDut
+				Name="lane2"
+				Margin="0,1,0,0"
+				Height="44" />
+			<!--未知连接 ID：4-->
+			<Grid
+				Name="brokenPath">
+				<!--未知连接 ID：5-->
+				<Path
+					Name="brokenPathLong"
+					Width="302"
+					Fill="#FFFFFFFF"
+					Stroke="#FF000000"
+					StrokeThickness="1"
+					HorizontalAlignment="Left"
+					Data="M-10,24 L106,6 L196,28 L312,8 L312,18 L196,38 L106,16 L-10,34" />
+				<!--未知连接 ID：6-->
+				<Path
+					Name="brokenPathShort"
+					Visibility="Collapsed"
+					Width="272"
+					Fill="#FFFFFFFF"
+					Stroke="#FF000000"
+					StrokeThickness="1"
+					HorizontalAlignment="Left"
+					Data="M-10,24 L106,6 L196,28 L282,8 L282,18 L196,38 L106,16 L-10,34" />
+				<TextBlock
+					Text="..."
+					Margin="0,15,0,0"
+					HorizontalAlignment="Left"
+					FontWeight="Bold" />
+				<TextBlock
+					Text="..."
+					Margin="0,4,0,0"
+					HorizontalAlignment="Right"
+					FontWeight="Bold" />
+			</Grid>
+		</Grid>
+		<!--未知连接 ID：7-->
+		<src:IllustrationFixturedDut
+			Name="lane3"
+			Margin="0,1,0,0"
+			Height="44" />
+	</StackPanel>
+</UserControl>

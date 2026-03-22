@@ -1,0 +1,502 @@
+<UserControl
+	x:Class="AFR.UI.WizardTab2" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	FontSize="14">
+	<Grid>
+		<FrameworkElement.Resources>
+			<ResourceDictionary>
+				<local:ConverterEnumBoolean
+					x:Key="converterEnumBoolean" />
+			</ResourceDictionary>
+		</FrameworkElement.Resources>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<!--未知连接 ID：1-->
+		<TabControl
+			Name="tabControlNports"
+			Visibility="Collapsed">
+			<TabItem
+				Header="Reflections"
+				Visibility="Collapsed">
+				<!--未知连接 ID：2-->
+				<GroupBox
+					Name="groupboxFixtureA1B16"
+					Margin="0,0,0,5">
+					<HeaderedContentControl.Header>
+						<!--未知连接 ID：3-->
+						<StackPanel
+							Name="stackPanelMultiportAllStd"
+							Orientation="Horizontal">
+							<TextBlock
+								Text="For my calibration standards I have:" />
+							<!--未知连接 ID：4-->
+							<CheckBox
+								Name="checkboxAllOpens"
+								Content="All OPENs"
+								Margin="20,0,0,0" />
+							<!--未知连接 ID：5-->
+							<CheckBox
+								Name="checkboxAllShorts"
+								Content="All SHORTs"
+								Margin="10,0,0,0" />
+						</StackPanel>
+					</HeaderedContentControl.Header>
+					<ScrollViewer>
+						<StackPanel>
+							<!--未知连接 ID：6-->
+							<UniformGrid
+								Name="uniformgridFixtureA1B16"
+								Columns="4"
+								Margin="0,5">
+								<FrameworkElement.Resources>
+									<ResourceDictionary>
+										<Style
+											TargetType="{x:Type local:UCtrlSelectStd}"
+											x:Key="{x:Type local:UCtrlSelectStd}">
+											<Setter
+												Property="Height"
+												Value="44" />
+											<Setter
+												Property="Margin"
+												Value="2,0,2,0" />
+											<EventSetter
+												local:UCtrlSelectStd.UseOpenStdChecked="CheckBox_OpenFixtureA123_Checked" />
+											<EventSetter
+												local:UCtrlSelectStd.UseOpenStdUnchecked="CheckBox_OpenFixtureA123_Unchecked" />
+											<EventSetter
+												local:UCtrlSelectStd.UseShortStdChecked="CheckBox_ShortFixtureA123_Checked" />
+											<EventSetter
+												local:UCtrlSelectStd.UseShortStdUnchecked="CheckBox_ShortFixtureA123_Unchecked" />
+										</Style>
+									</ResourceDictionary>
+								</FrameworkElement.Resources>
+							</UniformGrid>
+							<!--未知连接 ID：7-->
+							<StackPanel
+								Name="stackPanelMutiPortFixturedDut"
+								Orientation="Horizontal"
+								Margin="2">
+								<CheckBox
+									VerticalAlignment="Center"
+									Content="Fixtured DUT"
+									IsEnabled="False"
+									IsChecked="True" />
+								<!--未知连接 ID：8-->
+								<local:IllustrationFixturedMeasurement
+									Name="illustrationFixtureDUT"
+									VerticalAlignment="Top"
+									HorizontalAlignment="Left" />
+							</StackPanel>
+						</StackPanel>
+					</ScrollViewer>
+				</GroupBox>
+			</TabItem>
+			<TabItem
+				Header="Thrus"
+				Visibility="Collapsed">
+				<GroupBox>
+					<HeaderedContentControl.Header>
+						<StackPanel>
+							<!--未知连接 ID：9-->
+							<Expander
+								Name="expanderAdvancedSettingsNport"
+								Header="Advanced Settings"
+								Grid.Row="2"
+								IsExpanded="True"
+								Margin="0,5"
+								BorderBrush="{DynamicResource SystemColors.GradientActiveCaptionBrushKey}">
+								<StackPanel
+									Margin="10,5">
+									<HeaderedContentControl
+										Header="My thru fixture has:">
+										<StackPanel
+											Margin="10,5,0,0">
+											<!--未知连接 ID：10-->
+											<RadioButton
+												Name="rbKnownThruNPorts"
+												VerticalAlignment="Center">
+												<StackPanel
+													Orientation="Horizontal">
+													<TextBlock
+														Text="Known thru length ="
+														VerticalAlignment="Center" />
+													<!--未知连接 ID：11-->
+													<TextBox
+														Name="t2TbKnownThruNportNPorts"
+														Margin="5,0,0,0"
+														VerticalAlignment="Center"
+														Width="50"
+														IsEnabled="{Binding IsChecked, ElementName=rbKnownThruNPorts}">
+														<FrameworkElement.Style>
+															<Style
+																TargetType="{x:Type TextBox}">
+																<Setter
+																	Property="Validation.ErrorTemplate">
+																	<Setter.Value>
+																		<ControlTemplate>
+																			<Grid>
+																				<TextBlock
+																					Foreground="#FFFF0000"
+																					Margin="70,0,5,0"
+																					VerticalAlignment="Center"
+																					TextWrapping="Wrap"
+																					Text="{Binding ElementName=adornedtbKnownThruTextBoxNPorts, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" />
+																				<Border
+																					BorderBrush="#FFFF0000"
+																					BorderThickness="1">
+																					<AdornedElementPlaceholder
+																						Name="adornedtbKnownThruTextBoxNPorts" />
+																				</Border>
+																			</Grid>
+																		</ControlTemplate>
+																	</Setter.Value>
+																</Setter>
+															</Style>
+														</FrameworkElement.Style>
+														<TextBox.Text>
+															<Binding
+																Path="UserSetThruLengthBetweenLeftRightFixtures">
+																<Binding.ValidationRules>
+																	<ExceptionValidationRule />
+																	<local:ValidateNonNegativeReal />
+																</Binding.ValidationRules>
+															</Binding>
+														</TextBox.Text>
+													</TextBox>
+													<TextBlock
+														Text="ns"
+														Margin="5,0,0,0"
+														VerticalAlignment="Center" />
+												</StackPanel>
+											</RadioButton>
+											<!--未知连接 ID：12-->
+											<RadioButton
+												Name="rbUnknownThruUseReflectsNports"
+												Margin="0,10,0,0"
+												Content="Unknown thru length computed using reflects."
+												Visibility="Collapsed" />
+											<!--未知连接 ID：13-->
+											<RadioButton
+												Name="rbUnknownThruUseDutNports"
+												Margin="0,12,0,0"
+												Content="Unknown thru length computed using fixtured DUT measurements."
+												ToolTipService.ShowDuration="10000"
+												ToolTip="This is good for 1X thru or thru with unknown length." />
+											<!--未知连接 ID：14-->
+											<CheckBox
+												Name="checkboxNportOneGroupTHRUs"
+												Margin="0,10,0,0"
+												Content="Use same thru for all groups"
+												IsChecked="{Binding UseOneGroupTHRUs}" />
+										</StackPanel>
+									</HeaderedContentControl>
+								</StackPanel>
+							</Expander>
+						</StackPanel>
+					</HeaderedContentControl.Header>
+					<ScrollViewer>
+						<StackPanel>
+							<!--未知连接 ID：15-->
+							<UniformGrid
+								Name="uniformgridFixtureNportsThrus"
+								Columns="1"
+								Margin="0,5" />
+							<!--未知连接 ID：16-->
+							<StackPanel
+								Name="stackPanelMutiPortFixturedDutNportThrus"
+								Orientation="Horizontal"
+								Margin="2">
+								<CheckBox
+									VerticalAlignment="Center"
+									Content="Fixtured DUT"
+									IsEnabled="False"
+									IsChecked="True" />
+								<!--未知连接 ID：17-->
+								<local:IllustrationFixturedMeasurement
+									Name="illustrationFixtureDUTNportThrus"
+									VerticalAlignment="Top"
+									HorizontalAlignment="Left" />
+							</StackPanel>
+						</StackPanel>
+					</ScrollViewer>
+				</GroupBox>
+			</TabItem>
+		</TabControl>
+		<!--未知连接 ID：18-->
+		<Grid
+			Name="gridFixtureAB"
+			Visibility="Visible">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					Height="Auto" />
+				<RowDefinition
+					Height="*" />
+			</Grid.RowDefinitions>
+			<GroupBox
+				Header="For my calibration standards I have:">
+				<StackPanel
+					MinHeight="140"
+					Margin="0,30,0,30">
+					<Grid
+						HorizontalAlignment="Left"
+						VerticalAlignment="Top">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								Width="Auto" />
+							<ColumnDefinition
+								Width="*" />
+						</Grid.ColumnDefinitions>
+						<StackPanel
+							Grid.Column="0"
+							MinWidth="360">
+							<!--未知连接 ID：19-->
+							<CheckBox
+								Name="checkbox1stThru">
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										Text="2X Thru"
+										VerticalAlignment="Center"
+										Width="100" />
+									<!--未知连接 ID：20-->
+									<local:Illustration2XThru
+										Name="illusStd2XThru"
+										Height="44" />
+								</StackPanel>
+							</CheckBox>
+							<!--未知连接 ID：21-->
+							<CheckBox
+								Name="checkbox2ndThru"
+								Margin="0,20,0,0">
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										Text="Second 2X Thru"
+										VerticalAlignment="Center"
+										Width="100" />
+									<!--未知连接 ID：22-->
+									<local:IllustrationFixtureBTB
+										Name="illusStdFixtureBTB"
+										Height="44" />
+								</StackPanel>
+							</CheckBox>
+							<!--未知连接 ID：23-->
+							<CheckBox
+								Name="checkboxFixturedDut"
+								Margin="0,20,0,0"
+								IsEnabled="False"
+								IsChecked="True">
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										Text="Fixtured DUT"
+										VerticalAlignment="Center"
+										Width="100" />
+									<!--未知连接 ID：24-->
+									<local:IllustrationFixturedDut
+										Name="illusStdFixtureDut"
+										Height="44" />
+								</StackPanel>
+							</CheckBox>
+						</StackPanel>
+						<!--未知连接 ID：25-->
+						<StackPanel
+							Name="spReflectStandards"
+							Grid.Column="1"
+							Margin="20,0,0,0">
+							<!--未知连接 ID：26-->
+							<StackPanel
+								Name="stackpanelFixtureAReflects"
+								Orientation="Horizontal">
+								<Grid>
+									<!--未知连接 ID：27-->
+									<CheckBox
+										Name="checkboxOpenFixtureA"
+										Content="Open"
+										VerticalAlignment="Top" />
+									<!--未知连接 ID：28-->
+									<CheckBox
+										Name="checkboxShortFixtureA"
+										Content="Short"
+										VerticalAlignment="Bottom" />
+								</Grid>
+								<!--未知连接 ID：29-->
+								<local:IllustrationFixtureA
+									Name="illusStdFixtureA"
+									Margin="5,0,0,0"
+									Height="44" />
+							</StackPanel>
+							<!--未知连接 ID：30-->
+							<StackPanel
+								Name="stackpanelFixtureBReflects"
+								Orientation="Horizontal"
+								Margin="0,20,0,0">
+								<Grid>
+									<!--未知连接 ID：31-->
+									<CheckBox
+										Name="checkboxOpenFixtureB"
+										Content="Open"
+										VerticalAlignment="Top" />
+									<!--未知连接 ID：32-->
+									<CheckBox
+										Name="checkboxShortFixtureB"
+										Content="Short"
+										VerticalAlignment="Bottom"
+										Margin="0,5,0,0" />
+								</Grid>
+								<!--未知连接 ID：33-->
+								<local:IllustrationFixtureB
+									Name="illusStdFixtureB"
+									Margin="21,0,0,0"
+									Height="44" />
+							</StackPanel>
+						</StackPanel>
+					</Grid>
+					<!--未知连接 ID：34-->
+					<StackPanel
+						Name="stackpanelAssumptions"
+						Margin="0,30,0,0">
+						<TextBlock
+							Text="Current Fixture and DUT Assumptions" />
+						<!--未知连接 ID：35-->
+						<TextBlock
+							Name="textblockILAssumption"
+							Margin="10,0,0,0"
+							Text="Fixture Insertion Loss: proportional to length of 2X Thru" />
+					</StackPanel>
+				</StackPanel>
+			</GroupBox>
+			<!--未知连接 ID：36-->
+			<Expander
+				Name="expanderAdvancedSettings"
+				Header="Advanced Settings"
+				Grid.Row="1"
+				IsExpanded="True"
+				Margin="0,5"
+				BorderBrush="{DynamicResource SystemColors.GradientActiveCaptionBrushKey}">
+				<StackPanel
+					Margin="10,5">
+					<HeaderedContentControl
+						Header="My thru fixture has:">
+						<StackPanel
+							Margin="10,5,0,0">
+							<!--未知连接 ID：37-->
+							<RadioButton
+								Name="rbKnownThru"
+								VerticalAlignment="Center">
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										Text="Known thru length ="
+										VerticalAlignment="Center" />
+									<!--未知连接 ID：38-->
+									<TextBox
+										Name="t2TbKnownThru"
+										Margin="5,0,0,0"
+										VerticalAlignment="Center"
+										Width="50"
+										IsEnabled="{Binding IsChecked, ElementName=rbKnownThru}">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type TextBox}">
+												<Setter
+													Property="Validation.ErrorTemplate">
+													<Setter.Value>
+														<ControlTemplate>
+															<Grid>
+																<TextBlock
+																	Foreground="#FFFF0000"
+																	Margin="70,0,5,0"
+																	VerticalAlignment="Center"
+																	TextWrapping="Wrap"
+																	Text="{Binding ElementName=adornedtbKnownThruTextBox, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" />
+																<Border
+																	BorderBrush="#FFFF0000"
+																	BorderThickness="1">
+																	<AdornedElementPlaceholder
+																		Name="adornedtbKnownThruTextBox" />
+																</Border>
+															</Grid>
+														</ControlTemplate>
+													</Setter.Value>
+												</Setter>
+											</Style>
+										</FrameworkElement.Style>
+										<TextBox.Text>
+											<Binding
+												Path="UserSetThruLengthBetweenLeftRightFixtures">
+												<Binding.ValidationRules>
+													<ExceptionValidationRule />
+													<local:ValidateNonNegativeReal />
+												</Binding.ValidationRules>
+											</Binding>
+										</TextBox.Text>
+									</TextBox>
+									<TextBlock
+										Text="ns"
+										Margin="5,0,0,0"
+										VerticalAlignment="Center" />
+								</StackPanel>
+							</RadioButton>
+							<!--未知连接 ID：39-->
+							<RadioButton
+								Name="rbUnknownThruUseReflects"
+								Margin="0,10,0,0"
+								Content="Unknown thru length computed using reflects." />
+							<!--未知连接 ID：40-->
+							<RadioButton
+								Name="rbUnknownThruUseDut"
+								Margin="0,12,0,0"
+								Content="Unknown thru length computed using fixtured DUT measurements."
+								ToolTipService.ShowDuration="10000"
+								ToolTip="This is good for 1X thru or thru with unknown length." />
+						</StackPanel>
+					</HeaderedContentControl>
+				</StackPanel>
+			</Expander>
+		</Grid>
+		<Grid
+			Row="1">
+			<FrameworkElement.Resources>
+				<ResourceDictionary>
+					<Style
+						TargetType="{x:Type Button}"
+						x:Key="{x:Type Button}">
+						<Setter
+							Property="VerticalAlignment"
+							Value="Center" />
+						<Setter
+							Property="Width"
+							Value="100" />
+						<Setter
+							Property="Height"
+							Value="28" />
+					</Style>
+				</ResourceDictionary>
+			</FrameworkElement.Resources>
+			<!--未知连接 ID：41-->
+			<Button
+				Content="Back"
+				HorizontalAlignment="Right"
+				Margin="0,0,330,0" />
+			<!--未知连接 ID：42-->
+			<Button
+				Content="Next"
+				HorizontalAlignment="Right"
+				Margin="0,0,220,0" />
+			<!--未知连接 ID：43-->
+			<Button
+				Content="Exit"
+				HorizontalAlignment="Right"
+				Margin="0,0,110,0"
+				IsCancel="True" />
+			<!--未知连接 ID：44-->
+			<Button
+				Content="Help"
+				HorizontalAlignment="Right" />
+		</Grid>
+	</Grid>
+</UserControl>

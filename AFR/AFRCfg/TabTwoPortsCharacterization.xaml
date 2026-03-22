@@ -1,0 +1,125 @@
+<UserControl
+	x:Class="AFRCfg.TabTwoPortsCharacterization" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:afrcfg="clr-namespace:AFRCfg">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<GroupBox
+			Header="Gating">
+			<StackPanel>
+				<GroupBox
+					Header="Algorithm"
+					Margin="5">
+					<StackPanel>
+						<!--未知连接 ID：1-->
+						<RadioButton
+							Name="radiobuttonPLTSGatingAlgorithm"
+							Content="PLTS (gating in time domain)"
+							Margin="0,5" />
+						<!--未知连接 ID：2-->
+						<RadioButton
+							Name="radiobuttonPNAGatingAlgorithm"
+							Content="PNA (gating in frequency domain)"
+							Margin="0,5" />
+						<TextBlock
+							Text="NOTE: band limited device ignores this setting, and always uses PNA gating algorithm."
+							Margin="0,5" />
+					</StackPanel>
+				</GroupBox>
+				<GroupBox
+					Header="Start/Stop Position"
+					Margin="5">
+					<TextBlock
+						Text="Uses half length of 2X thru, or measured by Open/Short."
+						Margin="5" />
+				</GroupBox>
+				<GroupBox
+					Header="Improve Extracted Fixture S22"
+					Margin="5">
+					<!--未知连接 ID：3-->
+					<CheckBox
+						Name="checkboxApply2ndGatingS22"
+						Content="Apply additional Gating on extracted S22"
+						Margin="5" />
+				</GroupBox>
+				<GroupBox
+					Margin="5">
+					<HeaderedContentControl.Header>
+						<!--未知连接 ID：4-->
+						<CheckBox
+							Name="cBoxIntegrity"
+							Content="Data Integrity Enforcement" />
+					</HeaderedContentControl.Header>
+					<StackPanel
+						IsEnabled="{Binding ElementName=cBoxIntegrity, Path=IsChecked}">
+						<!--未知连接 ID：5-->
+						<CheckBox
+							Name="cBoxPassivity"
+							Margin="32,6"
+							Content="Passivity" />
+						<StackPanel
+							Orientation="Horizontal">
+							<!--未知连接 ID：6-->
+							<CheckBox
+								Name="cBoxReciprocity"
+								Margin="32,6"
+								Content="Reciprocity" />
+							<TextBlock
+								Visibility="Collapsed"
+								Text="Tolerance:"
+								VerticalAlignment="Center" />
+							<!--未知连接 ID：7-->
+							<TextBox
+								Name="tBoxReciprocityTol"
+								Visibility="Collapsed"
+								Width="100"
+								Height="22"
+								Margin="6,0" />
+						</StackPanel>
+						<!--未知连接 ID：8-->
+						<CheckBox
+							Name="cBoxRecallFDutEnforced"
+							Margin="32,6"
+							Content="Import/Recall fixture-DUT file created by data integrity enforcement" />
+					</StackPanel>
+				</GroupBox>
+			</StackPanel>
+		</GroupBox>
+		<GroupBox
+			Header="Fitting Extracted S21 (compensating the roll off seen at low/high freq. ranges)"
+			Grid.Row="1">
+			<TextBlock
+				Text="Never applied."
+				Margin="5" />
+		</GroupBox>
+		<!--未知连接 ID：9-->
+		<Button
+			Content="Restore Defaults"
+			Grid.Row="2"
+			HorizontalAlignment="Right"
+			Height="28"
+			Width="130"
+			Margin="5,5,220,5" />
+		<!--未知连接 ID：10-->
+		<Button
+			Content="Apply"
+			Grid.Row="2"
+			HorizontalAlignment="Right"
+			Height="28"
+			Width="100"
+			Margin="5,5,110,5" />
+		<!--未知连接 ID：11-->
+		<Button
+			Content="Exit"
+			Grid.Row="2"
+			HorizontalAlignment="Right"
+			Height="28"
+			Width="100"
+			Margin="5" />
+	</Grid>
+</UserControl>

@@ -1,0 +1,11 @@
+﻿using System;
+using System.Runtime.CompilerServices;
+
+namespace std
+{
+	// Token: 0x02000046 RID: 70
+	[NativeCppClass]
+	internal struct allocator<_MKL_Complex16>
+	{
+	}
+}

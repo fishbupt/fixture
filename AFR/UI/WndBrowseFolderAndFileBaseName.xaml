@@ -1,0 +1,110 @@
+<Window
+	x:Class="AFR.UI.WndBrowseFolderAndFileBaseName" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	Title="Save All Measurements"
+	Height="280"
+	Width="740"
+	Background="{DynamicResource SystemColors.ControlBrushKey}"
+	WindowStartupLocation="CenterOwner"
+	WindowStyle="ToolWindow"
+	FontSize="14" xmlns:ui="clr-namespace:AFR.UI">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<GroupBox
+			Header="Choose the directory and base names for saved files:"
+			VerticalAlignment="Center"
+			HorizontalAlignment="Center">
+			<StackPanel
+				Margin="0,10,0,0">
+				<DockPanel
+					LastChildFill="True"
+					Margin="0,10,0,0">
+					<TextBlock
+						DockPanel.Dock="Left"
+						Text="Save measurements to directory:"
+						Width="210"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：1-->
+					<Button
+						DockPanel.Dock="Right"
+						Margin="10,0,0,0"
+						Width="100"
+						Height="28"
+						Content="Browse..." />
+					<TextBox
+						IsEnabled="False"
+						TextWrapping="Wrap"
+						Text="{Binding MeasurementsFileFolder}" />
+				</DockPanel>
+				<DockPanel
+					LastChildFill="True"
+					Margin="0,10,0,0">
+					<!--未知连接 ID：2-->
+					<TextBlock
+						Name="textblockBaseFileName"
+						DockPanel.Dock="Left"
+						Text="with a base file name:"
+						Width="210"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：3-->
+					<Button
+						DockPanel.Dock="Right"
+						Margin="10,0,0,0"
+						Width="100"
+						Height="28"
+						HorizontalAlignment="Right"
+						VerticalAlignment="Center">
+						<Image
+							Source="images/keypad.png"
+							Width="19"
+							Height="12"
+							VerticalAlignment="Center"
+							Margin="0,2,0,0" />
+					</Button>
+					<TextBox
+						Text="{Binding MeasurementsFileBaseName, UpdateSourceTrigger=PropertyChanged}" />
+				</DockPanel>
+				<!--未知连接 ID：4-->
+				<TextBlock
+					Name="textblockNote"
+					Text="Note: Suffix 'stdThru', 'stdOpen1', 'stdShort1', etc. will be appended to the base file name for different standards."
+					Margin="0,10,0,0" />
+			</StackPanel>
+		</GroupBox>
+		<Grid
+			Row="1"
+			Margin="5">
+			<FrameworkElement.Resources>
+				<ResourceDictionary>
+					<Style
+						TargetType="{x:Type Button}"
+						x:Key="{x:Type Button}">
+						<Setter
+							Property="VerticalAlignment"
+							Value="Center" />
+						<Setter
+							Property="Width"
+							Value="100" />
+						<Setter
+							Property="Height"
+							Value="28" />
+					</Style>
+				</ResourceDictionary>
+			</FrameworkElement.Resources>
+			<!--未知连接 ID：5-->
+			<Button
+				Content="OK"
+				HorizontalAlignment="Right"
+				Margin="0,0,110,0" />
+			<!--未知连接 ID：6-->
+			<Button
+				Content="Cancel"
+				HorizontalAlignment="Right"
+				IsCancel="True" />
+		</Grid>
+	</Grid>
+</Window>

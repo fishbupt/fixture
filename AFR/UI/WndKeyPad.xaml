@@ -1,0 +1,282 @@
+<Window
+	x:Class="AFR.UI.WndKeyPad" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="Key Pad"
+	Height="220"
+	Width="760"
+	Background="{DynamicResource SystemColors.ControlBrushKey}"
+	WindowStyle="ToolWindow"
+	FontSize="14" xmlns:ui="clr-namespace:AFR.UI">
+	<Grid
+		HorizontalAlignment="Center">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					Height="Auto" />
+				<RowDefinition
+					Height="Auto" />
+			</Grid.RowDefinitions>
+			<FrameworkElement.Resources>
+				<ResourceDictionary>
+					<!--未知连接 ID：1-->
+					<Style
+						TargetType="{x:Type Button}"
+						x:Key="{x:Type Button}">
+						<Setter
+							Property="ContentTemplate">
+							<Setter.Value>
+								<DataTemplate>
+									<TextBlock
+										FontWeight="Bold"
+										Text="{Binding}" />
+								</DataTemplate>
+							</Setter.Value>
+						</Setter>
+						<Setter
+							Property="Width"
+							Value="34" />
+						<Setter
+							Property="Height"
+							Value="34" />
+						<Setter
+							Property="Margin"
+							Value="1" />
+						<Setter
+							Property="VerticalAlignment"
+							Value="Bottom" />
+						<Style.Triggers>
+							<EventTrigger
+								RoutedEvent="Click">
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation
+											Storyboard.TargetProperty="Height"
+											From="34"
+											To="50"
+											Duration="0:0:.1" />
+										<DoubleAnimation
+											Storyboard.TargetProperty="Height"
+											From="50"
+											To="34"
+											Duration="0:0:.1" />
+									</Storyboard>
+								</BeginStoryboard>
+							</EventTrigger>
+						</Style.Triggers>
+					</Style>
+				</ResourceDictionary>
+			</FrameworkElement.Resources>
+			<StackPanel
+				Grid.Row="0"
+				Orientation="Horizontal"
+				Height="50">
+				<!--未知连接 ID：2-->
+				<Button
+					Name="btnA"
+					Content="a" />
+				<!--未知连接 ID：3-->
+				<Button
+					Name="btnB"
+					Content="b" />
+				<!--未知连接 ID：4-->
+				<Button
+					Name="btnC"
+					Content="c" />
+				<!--未知连接 ID：5-->
+				<Button
+					Name="btnD"
+					Content="d" />
+				<!--未知连接 ID：6-->
+				<Button
+					Name="btnE"
+					Content="e" />
+				<!--未知连接 ID：7-->
+				<Button
+					Name="btnF"
+					Content="f" />
+				<!--未知连接 ID：8-->
+				<Button
+					Name="btnG"
+					Content="g" />
+				<!--未知连接 ID：9-->
+				<Button
+					Name="btnH"
+					Content="h" />
+				<!--未知连接 ID：10-->
+				<Button
+					Name="btnI"
+					Content="i" />
+				<!--未知连接 ID：11-->
+				<Button
+					Name="btnJ"
+					Content="j" />
+				<!--未知连接 ID：12-->
+				<Button
+					Name="btnK"
+					Content="k" />
+				<!--未知连接 ID：13-->
+				<Button
+					Name="btnL"
+					Content="l" />
+				<!--未知连接 ID：14-->
+				<Button
+					Name="btnM"
+					Content="m" />
+				<!--未知连接 ID：15-->
+				<Button
+					Name="btnN"
+					Content="n" />
+				<!--未知连接 ID：16-->
+				<Button
+					Name="btnO"
+					Content="o" />
+				<!--未知连接 ID：17-->
+				<Button
+					Name="btnP"
+					Content="p" />
+				<!--未知连接 ID：18-->
+				<Button
+					Name="btnQ"
+					Content="q" />
+				<!--未知连接 ID：19-->
+				<Button
+					Name="btnR"
+					Content="r" />
+				<!--未知连接 ID：20-->
+				<Button
+					Name="btnS"
+					Content="s" />
+				<!--未知连接 ID：21-->
+				<Button
+					Name="btnT"
+					Content="t" />
+			</StackPanel>
+			<StackPanel
+				Grid.Row="1"
+				Orientation="Horizontal"
+				Height="50">
+				<!--未知连接 ID：22-->
+				<Button
+					Name="btnU"
+					Content="u" />
+				<!--未知连接 ID：23-->
+				<Button
+					Name="btnV"
+					Content="v" />
+				<!--未知连接 ID：24-->
+				<Button
+					Name="btnW"
+					Content="w" />
+				<!--未知连接 ID：25-->
+				<Button
+					Name="btnX"
+					Content="x" />
+				<!--未知连接 ID：26-->
+				<Button
+					Name="btnY"
+					Content="y" />
+				<!--未知连接 ID：27-->
+				<Button
+					Name="btnZ"
+					Content="z" />
+				<Button
+					Content="0" />
+				<Button
+					Content="1" />
+				<Button
+					Content="2" />
+				<Button
+					Content="3" />
+				<Button
+					Content="4" />
+				<Button
+					Content="5" />
+				<Button
+					Content="6" />
+				<Button
+					Content="7" />
+				<Button
+					Content="8" />
+				<Button
+					Content="9" />
+				<Button
+					Content="." />
+				<Button
+					Content="_" />
+				<Button
+					Content="-" />
+				<Button
+					Content=" " />
+			</StackPanel>
+		</Grid>
+		<Grid
+			Row="2"
+			Margin="0,15,0,0">
+			<TextBlock
+				Text="Entry: "
+				HorizontalAlignment="Left"
+				VerticalAlignment="Center" />
+			<!--未知连接 ID：28-->
+			<TextBox
+				Name="textBoxEntry"
+				Width="282"
+				Margin="40,0,0,0"
+				HorizontalAlignment="Left" />
+			<!--未知连接 ID：29-->
+			<Button
+				Content="Back"
+				HorizontalAlignment="Right"
+				Margin="0,0,110,0"
+				Width="100"
+				Height="28" />
+			<!--未知连接 ID：30-->
+			<ToggleButton
+				Content="Caps Lock"
+				Width="100"
+				Height="28"
+				HorizontalAlignment="Right" />
+		</Grid>
+		<Grid
+			Row="4"
+			Margin="0,0,0,2">
+			<FrameworkElement.Resources>
+				<ResourceDictionary>
+					<Style
+						TargetType="{x:Type Button}"
+						x:Key="{x:Type Button}">
+						<Setter
+							Property="VerticalAlignment"
+							Value="Center" />
+						<Setter
+							Property="Width"
+							Value="100" />
+						<Setter
+							Property="Height"
+							Value="28" />
+					</Style>
+				</ResourceDictionary>
+			</FrameworkElement.Resources>
+			<!--未知连接 ID：31-->
+			<Button
+				Content="OK"
+				HorizontalAlignment="Right"
+				Margin="0,0,110,0" />
+			<Button
+				Content="Cancel"
+				HorizontalAlignment="Right"
+				IsCancel="True" />
+		</Grid>
+	</Grid>
+</Window>

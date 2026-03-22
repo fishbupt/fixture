@@ -1,0 +1,170 @@
+<UserControl
+	x:Class="AFR.UI.IllustrationFixtureFilePortOrientation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:src="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	FontSize="14">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				TargetType="{x:Type Grid}"
+				x:Key="{x:Type Grid}" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		HorizontalAlignment="Center"
+		VerticalAlignment="Center"
+		Height="44">
+		<!--未知连接 ID：1-->
+		<src:IllustrationFixturedDut
+			Name="illusFixtureDut" />
+		<!--未知连接 ID：2-->
+		<Grid
+			Name="gridDiffPortsNum">
+			<!--未知连接 ID：3-->
+			<TextBlock
+				Name="diffA1stPort"
+				Text="1"
+				Margin="20,4,0,0"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：4-->
+			<TextBlock
+				Name="diffA2ndPort"
+				Text="2"
+				Margin="95,4,0,0"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：5-->
+			<TextBlock
+				Name="diffA3rdPort"
+				Text="3"
+				Margin="20,0,0,4"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+			<!--未知连接 ID：6-->
+			<TextBlock
+				Name="diffA4thPort"
+				Text="4"
+				Margin="95,0,0,4"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+			<!--未知连接 ID：7-->
+			<TextBlock
+				Name="diffB1stPort"
+				Text="1"
+				Margin="200,4,0,0"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：8-->
+			<TextBlock
+				Name="diffB2ndPort"
+				Text="2"
+				Margin="0,4,20,0"
+				HorizontalAlignment="Right"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：9-->
+			<TextBlock
+				Name="diffB3rdPort"
+				Text="3"
+				Margin="200,0,0,4"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+			<!--未知连接 ID：10-->
+			<TextBlock
+				Name="diffB4thPort"
+				Text="4"
+				Margin="0,0,20,4"
+				HorizontalAlignment="Right"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+		</Grid>
+		<!--未知连接 ID：11-->
+		<Grid
+			Name="gridDiffDutPortsNum">
+			<!--未知连接 ID：12-->
+			<TextBlock
+				Name="diffDut1stPort"
+				Text="1"
+				Margin="111,4,0,0"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：13-->
+			<TextBlock
+				Name="diffDut2ndPort"
+				Text="2"
+				Margin="181,4,0,0"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Top"
+				FontWeight="Bold" />
+			<!--未知连接 ID：14-->
+			<TextBlock
+				Name="diffDut3rdPort"
+				Text="3"
+				Margin="111,0,0,4"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+			<!--未知连接 ID：15-->
+			<TextBlock
+				Name="diffDut4thPort"
+				Text="4"
+				Margin="181,0,0,4"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Bottom"
+				FontWeight="Bold" />
+		</Grid>
+		<!--未知连接 ID：16-->
+		<Grid
+			Name="gridSingPortsNum">
+			<!--未知连接 ID：17-->
+			<TextBlock
+				Name="singA1stPort"
+				Text="1"
+				Margin="20,0,0,0"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+			<!--未知连接 ID：18-->
+			<TextBlock
+				Name="singA2ndPort"
+				Text="2"
+				Margin="95,0,0,0"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+			<!--未知连接 ID：19-->
+			<TextBlock
+				Name="singB1stPort"
+				Text="1"
+				Margin="200,0,0,0"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+			<!--未知连接 ID：20-->
+			<TextBlock
+				Name="singB2ndPort"
+				Text="2"
+				Margin="0,0,20,0"
+				HorizontalAlignment="Right"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+		</Grid>
+		<!--未知连接 ID：21-->
+		<Grid
+			Name="gridSingDutPortsNum">
+			<!--未知连接 ID：22-->
+			<TextBlock
+				Name="singDut1stPort"
+				Text="1"
+				Margin="111,0,0,0"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+			<!--未知连接 ID：23-->
+			<TextBlock
+				Name="singDut2ndPort"
+				Text="2"
+				Margin="181,0,0,0"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Center"
+				FontWeight="Bold" />
+		</Grid>
+	</Grid>
+</UserControl>

@@ -1,0 +1,93 @@
+<UserControl
+	x:Class="AFR.UI.UCtrlCfgPna4PortsDeembedding" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:src="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	FontSize="14">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				TargetType="{x:Type Grid}"
+				x:Key="{x:Type Grid}" />
+			<Style
+				TargetType="{x:Type UniformGrid}"
+				x:Key="{x:Type UniformGrid}" />
+			<Style
+				TargetType="{x:Type ComboBox}"
+				x:Key="{x:Type ComboBox}">
+				<Setter
+					Property="HorizontalAlignment"
+					Value="Center" />
+				<Setter
+					Property="VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="Height"
+					Value="28" />
+				<Setter
+					Property="Width"
+					Value="60" />
+				<Setter
+					Property="Margin"
+					Value="5,1" />
+			</Style>
+			<Style
+				TargetType="{x:Type CheckBox}"
+				x:Key="{x:Type CheckBox}">
+				<Setter
+					Property="HorizontalAlignment"
+					Value="Center" />
+				<Setter
+					Property="VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="Margin"
+					Value="20,0" />
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<DockPanel
+		Width="550"
+		VerticalAlignment="Center"
+		HorizontalAlignment="Center"
+		LastChildFill="True">
+		<!--未知连接 ID：1-->
+		<UniformGrid
+			Name="gridDiffPorts13"
+			Rows="2"
+			DockPanel.Dock="Left">
+			<!--未知连接 ID：2-->
+			<ComboBox
+				Name="comboBoxDiffPort1" />
+			<!--未知连接 ID：3-->
+			<ComboBox
+				Name="comboBoxDiffPort3"
+				Margin="5,2,5,0" />
+		</UniformGrid>
+		<!--未知连接 ID：4-->
+		<CheckBox
+			Name="checkBoxApply1"
+			DockPanel.Dock="Left"
+			IsChecked="{x:Null}" />
+		<!--未知连接 ID：5-->
+		<UniformGrid
+			Name="gridDiffPorts24"
+			Rows="2"
+			DockPanel.Dock="Right">
+			<!--未知连接 ID：6-->
+			<ComboBox
+				Name="comboBoxDiffPort2" />
+			<!--未知连接 ID：7-->
+			<ComboBox
+				Name="comboBoxDiffPort4"
+				Margin="5,2,5,0" />
+		</UniformGrid>
+		<!--未知连接 ID：8-->
+		<CheckBox
+			Name="checkBoxApply2"
+			DockPanel.Dock="Right"
+			IsChecked="{x:Null}" />
+		<!--未知连接 ID：9-->
+		<src:IllustrationFixturedDut
+			Name="illus"
+			HorizontalAlignment="Center"
+			MinHeight="44" />
+	</DockPanel>
+</UserControl>

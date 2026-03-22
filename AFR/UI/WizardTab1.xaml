@@ -1,0 +1,341 @@
+<UserControl
+	x:Class="AFR.UI.WizardTab1" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	FontSize="14">
+	<Grid>
+		<FrameworkElement.Resources>
+			<ResourceDictionary>
+				<local:ConverterOR
+					x:Key="converterOR" />
+				<local:ConverterEnumBoolean
+					x:Key="converterEnumBoolean" />
+			</ResourceDictionary>
+		</FrameworkElement.Resources>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					Height="Auto" />
+				<RowDefinition
+					Height="Auto" />
+				<RowDefinition
+					Height="*" />
+			</Grid.RowDefinitions>
+			<Viewbox
+				Grid.Row="0"
+				HorizontalAlignment="Center"
+				Margin="10,0,10,10">
+				<TextBlock
+					FontWeight="Bold"
+					TextDecorations="Underline"
+					Text="This 5 step wizard characterizes and removes the fixture effects from your measurement." />
+			</Viewbox>
+			<Grid
+				Row="1"
+				VerticalAlignment="Top">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						Width="Auto" />
+					<ColumnDefinition
+						Width="*" />
+				</Grid.ColumnDefinitions>
+				<StackPanel
+					HorizontalAlignment="Left"
+					Width="240"
+					VerticalAlignment="Top">
+					<HeaderedContentControl
+						Header="My fixture inputs are:">
+						<StackPanel
+							Margin="10,5,0,0">
+							<!--未知连接 ID：1-->
+							<RadioButton
+								Content="Single Ended"
+								GroupName="fixtureInputs1"
+								IsChecked="{Binding Path=FixInputsOption, Converter={StaticResource converterEnumBoolean}, ConverterParameter=SingleEnded}" />
+							<!--未知连接 ID：2-->
+							<RadioButton
+								Margin="0,10,0,0"
+								Content="Differential"
+								GroupName="fixtureInputs2"
+								IsChecked="{Binding Path=FixInputsOption, Converter={StaticResource converterEnumBoolean}, ConverterParameter=Differential}" />
+						</StackPanel>
+					</HeaderedContentControl>
+					<HeaderedContentControl
+						Header="My measurement is:"
+						Margin="0,10,0,0">
+						<StackPanel
+							Margin="10,5,0,0">
+							<!--未知连接 ID：3-->
+							<RadioButton
+								Name="radiobuttonMeasurement1Port"
+								Content="1 port"
+								GroupName="measurementPorts1"
+								IsChecked="{Binding Path=FixturesNumber, Converter={StaticResource converterEnumBoolean}, ConverterParameter=FixtureA}" />
+							<!--未知连接 ID：4-->
+							<RadioButton
+								Name="radiobuttonMeasurement2Ports"
+								Content="2 ports"
+								Margin="0,10,0,0"
+								GroupName="measurementPorts2"
+								IsChecked="{Binding Path=FixturesNumber, Converter={StaticResource converterEnumBoolean}, ConverterParameter=FixtureAB}" />
+							<!--未知连接 ID：5-->
+							<RadioButton
+								Name="radiobuttonMeasurementMultiPorts"
+								Margin="0,10,0,0"
+								GroupName="measurementPortsMulti"
+								IsChecked="{Binding Path=FixturesNumber, Converter={StaticResource converterEnumBoolean}, ConverterParameter=FixtureA1B16}">
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										Text="Multiport"
+										VerticalAlignment="Center" />
+									<Grid
+										Width="50"
+										Margin="10,0,0,0">
+										<!--未知连接 ID：6-->
+										<ComboBox
+											Name="t1CbSupportedSingleEndedMultiPorts"
+											SelectedIndex="0"
+											ItemsSource="{Binding SupportedSingleEndedMultiPortsMeasurements}"
+											IsEnabled="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}"
+											SelectedValue="{Binding SelectedSingleEndedMultiPortsMeasurements}" />
+										<!--未知连接 ID：7-->
+										<ComboBox
+											Name="t1CbSupportedDifferentialMultiPorts"
+											SelectedIndex="0"
+											ItemsSource="{Binding SupportedDifferentialMultiPortsMeasurements}"
+											IsEnabled="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}"
+											SelectedValue="{Binding SelectedDifferentialMultiPortsMeasurements}" />
+									</Grid>
+									<!--未知连接 ID：8-->
+									<CheckBox
+										Name="ckBoxNPortsThrus"
+										ToolTipService.ShowOnDisabled="True"
+										ToolTipService.ShowDuration="10000"
+										HorizontalAlignment="Right"
+										VerticalAlignment="Center"
+										Content="Use THRUs"
+										Margin="3,0"
+										IsEnabled="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}" />
+								</StackPanel>
+							</RadioButton>
+						</StackPanel>
+					</HeaderedContentControl>
+				</StackPanel>
+				<StackPanel
+					Grid.Column="1"
+					Margin="30,0,0,0"
+					VerticalAlignment="Center">
+					<!--未知连接 ID：9-->
+					<local:IllustrationFixturedMeasurement
+						Name="illustrationFixturedMeasurement"
+						VerticalAlignment="Top"
+						HorizontalAlignment="Left" />
+					<StackPanel
+						Grid.Row="1"
+						HorizontalAlignment="Left"
+						Margin="16,10,0,0">
+						<TextBlock
+							Text="Current Fixture and DUT Assumptions" />
+						<!--未知连接 ID：10-->
+						<TextBlock
+							Name="textblockMatchAssumption"
+							Margin="10,0,0,0"
+							Text="Fixture Match: A ≠ B" />
+						<!--未知连接 ID：11-->
+						<TextBlock
+							Name="textblockLengthAssumption"
+							Margin="10,0,0,0"
+							Text="Fixture Length: A ≠ B" />
+						<!--未知连接 ID：12-->
+						<TextBlock
+							Name="textblockZ0Assumption"
+							Margin="10,0,0,0"
+							Text="DUT Z0: will be set to System Z0" />
+					</StackPanel>
+				</StackPanel>
+			</Grid>
+			<!--未知连接 ID：13-->
+			<Expander
+				Name="expanderAdvancedSettings"
+				Header="Advanced Settings"
+				Grid.Row="2"
+				IsExpanded="True"
+				Margin="0,10,0,5"
+				BorderBrush="{DynamicResource SystemColors.GradientActiveCaptionBrushKey}">
+				<ScrollViewer
+					VerticalScrollBarVisibility="Auto">
+					<StackPanel
+						Margin="10,0,10,0">
+						<HeaderedContentControl
+							Header="After fixture removal set Calibration Reference Z0 to:">
+							<StackPanel
+								Margin="10,5,0,0">
+								<!--未知连接 ID：14-->
+								<RadioButton
+									Name="radiobuttonCalRefSystemZ0"
+									Content="&quot;System Z0&quot;"
+									GroupName="calrefGroup1"
+									ToolTipService.ShowDuration="10000"
+									ToolTip="If the fixture impedance is 52 Ohms (instead of 50 Ohms), after removing the fixture the DUT impedance will be converted to &quot;System Z0&quot;."
+									IsChecked="{Binding Path=CalRefZ0Option, Converter={StaticResource converterEnumBoolean}, ConverterParameter=SystemZ0}" />
+								<!--未知连接 ID：15-->
+								<RadioButton
+									Name="radiobuttonCalRefMeasuredFixtureZ0"
+									Content="Measured Fixture Z0"
+									Margin="0,10,0,0"
+									GroupName="calrefGroup2"
+									ToolTipService.ShowDuration="10000"
+									ToolTip="For example if the fixture impedance is 52 Ohms (instead of 50 Ohms), the DUT reference impedance will be 52 Ohms (not 50 Ohms)"
+									IsChecked="{Binding Path=CalRefZ0Option, Converter={StaticResource converterEnumBoolean}, ConverterParameter=MeasuredFixtureZ0}" />
+								<!--未知连接 ID：16-->
+								<RadioButton
+									Name="radiobuttonCalRefSpecifiedZ0"
+									Margin="0,10,0,0"
+									GroupName="calrefGroup3"
+									ToolTipService.ShowDuration="10000"
+									ToolTip="If the fixture impedance is 52 Ohms (instead of 50 Ohms), after removing the fixture the DUT impedance will be converted to this value."
+									IsChecked="{Binding Path=CalRefZ0Option, Converter={StaticResource converterEnumBoolean}, ConverterParameter=SpecifiedZ0}">
+									<StackPanel
+										Orientation="Horizontal">
+										<!--未知连接 ID：17-->
+										<TextBox
+											Name="t1TbSpecifiedZ0"
+											Width="50"
+											VerticalAlignment="Center"
+											IsEnabled="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}">
+											<FrameworkElement.Style>
+												<Style
+													TargetType="{x:Type TextBox}">
+													<Setter
+														Property="Validation.ErrorTemplate">
+														<Setter.Value>
+															<ControlTemplate>
+																<Grid>
+																	<TextBlock
+																		Foreground="#FFFF0000"
+																		Margin="100,0,5,0"
+																		VerticalAlignment="Center"
+																		TextWrapping="Wrap"
+																		Text="{Binding ElementName=adornedSpecifiedZ0TextBox, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" />
+																	<Border
+																		BorderBrush="#FFFF0000"
+																		BorderThickness="1">
+																		<AdornedElementPlaceholder
+																			Name="adornedSpecifiedZ0TextBox" />
+																	</Border>
+																</Grid>
+															</ControlTemplate>
+														</Setter.Value>
+													</Setter>
+												</Style>
+											</FrameworkElement.Style>
+											<TextBox.Text>
+												<Binding
+													Path="SpecifiedZ0"
+													UpdateSourceTrigger="LostFocus">
+													<Binding.ValidationRules>
+														<ExceptionValidationRule />
+														<local:ValidatePositiveReal />
+													</Binding.ValidationRules>
+												</Binding>
+											</TextBox.Text>
+										</TextBox>
+										<TextBlock
+											Text="Ohms"
+											Margin="5,0,0,0"
+											VerticalAlignment="Center" />
+									</StackPanel>
+								</RadioButton>
+								<CheckBox
+									Margin="0,10,0,0"
+									Content="Set &quot;System Z0&quot; to Calibration Reference Z0"
+									IsChecked="{Binding DoSetSystemZ0ToCalRefZ0}">
+									<UIElement.IsEnabled>
+										<MultiBinding
+											Converter="{StaticResource converterOR}"
+											Mode="OneWay">
+											<Binding
+												Path="IsChecked"
+												ElementName="radiobuttonCalRefMeasuredFixtureZ0" />
+											<Binding
+												Path="IsChecked"
+												ElementName="radiobuttonCalRefSpecifiedZ0" />
+										</MultiBinding>
+									</UIElement.IsEnabled>
+								</CheckBox>
+							</StackPanel>
+						</HeaderedContentControl>
+						<!--未知连接 ID：18-->
+						<CheckBox
+							Name="checkboxCorrectMatch"
+							Margin="0,10,0,0"
+							Content="I want to correct for Fixture Match A ≠ B"
+							ToolTipService.ShowDuration="10000"
+							ToolTip="If not checked, Fixture B will be forced to be the same as fixture A."
+							IsChecked="{Binding CorrectMatch}" />
+						<!--未知连接 ID：19-->
+						<CheckBox
+							Name="checkboxCorrectLength"
+							Margin="0,10,0,0"
+							Content="I want to correct for Fixture Length A ≠ B"
+							ToolTipService.ShowDuration="10000"
+							ToolTip="If checked, additional standards will be required to determine both fixture lengths."
+							IsChecked="{Binding CorrectLength}" />
+						<!--未知连接 ID：20-->
+						<CheckBox
+							Margin="0,10,0,0"
+							Content="My fixture is band limited(use Bandpass time domain mode)"
+							IsChecked="{Binding IsBandLimitedDevice}" />
+						<!--未知连接 ID：21-->
+						<CheckBox
+							Name="checkboxGatingOnDutMeasurement"
+							Margin="0,10,0,0"
+							Content="My characterization fixture ≠ DUT measurement fixture"
+							IsChecked="{Binding GatingOnDutMeasurement}" />
+					</StackPanel>
+				</ScrollViewer>
+			</Expander>
+		</Grid>
+		<Grid
+			Row="1">
+			<FrameworkElement.Resources>
+				<ResourceDictionary>
+					<Style
+						TargetType="{x:Type Button}"
+						x:Key="{x:Type Button}">
+						<Setter
+							Property="VerticalAlignment"
+							Value="Center" />
+						<Setter
+							Property="Width"
+							Value="100" />
+						<Setter
+							Property="Height"
+							Value="28" />
+					</Style>
+				</ResourceDictionary>
+			</FrameworkElement.Resources>
+			<!--未知连接 ID：22-->
+			<Button
+				Content="Next"
+				HorizontalAlignment="Right"
+				Margin="0,0,220,0" />
+			<!--未知连接 ID：23-->
+			<Button
+				Content="Exit"
+				HorizontalAlignment="Right"
+				Margin="0,0,110,0"
+				IsCancel="True" />
+			<!--未知连接 ID：24-->
+			<Button
+				Content="Help"
+				HorizontalAlignment="Right" />
+		</Grid>
+	</Grid>
+</UserControl>

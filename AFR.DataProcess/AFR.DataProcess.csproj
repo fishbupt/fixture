@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{D75CD8FD-2016-4C2E-8F95-30A2CFDE023B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AFR.DataProcess</RootNamespace>
+    <AssemblyName>AFR.DataProcess</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Numerics" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="-CrtImplementationDetails-\ModuleLoadException.cs" />
+    <Compile Include="-CrtImplementationDetails-\ModuleLoadExceptionHandlerException.cs" />
+    <Compile Include="-CrtImplementationDetails-\Progress.cs" />
+    <Compile Include="-CrtImplementationDetails-\TriBool.cs" />
+    <Compile Include="-Module-.cs" />
+    <Compile Include="a0.cs" />
+    <Compile Include="a1.cs" />
+    <Compile Include="a2.cs" />
+    <Compile Include="a3.cs" />
+    <Compile Include="a4.cs" />
+    <Compile Include="a5.cs" />
+    <Compile Include="a6.cs" />
+    <Compile Include="a7.cs" />
+    <Compile Include="a8.cs" />
+    <Compile Include="a9.cs" />
+    <Compile Include="aa.cs" />
+    <Compile Include="ab.cs" />
+    <Compile Include="ac.cs" />
+    <Compile Include="ad.cs" />
+    <Compile Include="ae.cs" />
+    <Compile Include="af.cs" />
+    <Compile Include="AFR\FineTuner.cs" />
+    <Compile Include="AFR\GateShapeOption.cs" />
+    <Compile Include="AFR\GateTransformModeOption.cs" />
+    <Compile Include="AFR\GateTypeOption.cs" />
+    <Compile Include="ag.cs" />
+    <Compile Include="ah.cs" />
+    <Compile Include="ai.cs" />
+    <Compile Include="aj.cs" />
+    <Compile Include="ak.cs" />
+    <Compile Include="al.cs" />
+    <Compile Include="am.cs" />
+    <Compile Include="an.cs" />
+    <Compile Include="ao.cs" />
+    <Compile Include="ap.cs" />
+    <Compile Include="aq.cs" />
+    <Compile Include="ar.cs" />
+    <Compile Include="as.cs" />
+    <Compile Include="at.cs" />
+    <Compile Include="au.cs" />
+    <Compile Include="av.cs" />
+    <Compile Include="aw.cs" />
+    <Compile Include="ax.cs" />
+    <Compile Include="ay.cs" />
+    <Compile Include="az.cs" />
+    <Compile Include="b0.cs" />
+    <Compile Include="b1.cs" />
+    <Compile Include="b2.cs" />
+    <Compile Include="b3.cs" />
+    <Compile Include="b4.cs" />
+    <Compile Include="b5.cs" />
+    <Compile Include="b6.cs" />
+    <Compile Include="b7.cs" />
+    <Compile Include="b8.cs" />
+    <Compile Include="b9.cs" />
+    <Compile Include="ba.cs" />
+    <Compile Include="bb.cs" />
+    <Compile Include="bc.cs" />
+    <Compile Include="bd.cs" />
+    <Compile Include="be.cs" />
+    <Compile Include="BebopMKL\VecType.cs" />
+    <Compile Include="bf.cs" />
+    <Compile Include="bg.cs" />
+    <Compile Include="bh.cs" />
+    <Compile Include="bi.cs" />
+    <Compile Include="bj.cs" />
+    <Compile Include="bk.cs" />
+    <Compile Include="bl.cs" />
+    <Compile Include="bm.cs" />
+    <Compile Include="bn.cs" />
+    <Compile Include="bo.cs" />
+    <Compile Include="bp.cs" />
+    <Compile Include="bq.cs" />
+    <Compile Include="br.cs" />
+    <Compile Include="bs.cs" />
+    <Compile Include="bt.cs" />
+    <Compile Include="bu.cs" />
+    <Compile Include="bv.cs" />
+    <Compile Include="bw.cs" />
+    <Compile Include="bx.cs" />
+    <Compile Include="by.cs" />
+    <Compile Include="bz.cs" />
+    <Compile Include="ca.cs" />
+    <Compile Include="cb.cs" />
+    <Compile Include="cc.cs" />
+    <Compile Include="cd.cs" />
+    <Compile Include="ce.cs" />
+    <Compile Include="cf.cs" />
+    <Compile Include="cg.cs" />
+    <Compile Include="ch.cs" />
+    <Compile Include="ci.cs" />
+    <Compile Include="cj.cs" />
+    <Compile Include="ck.cs" />
+    <Compile Include="cl.cs" />
+    <Compile Include="cm.cs" />
+    <Compile Include="cn.cs" />
+    <Compile Include="d.cs" />
+    <Compile Include="DFTI_CONFIG_PARAM.cs" />
+    <Compile Include="DFTI_CONFIG_VALUE.cs" />
+    <Compile Include="e.cs" />
+    <Compile Include="f.cs" />
+    <Compile Include="g.cs" />
+    <Compile Include="h.cs" />
+    <Compile Include="i.cs" />
+    <Compile Include="j.cs" />
+    <Compile Include="k.cs" />
+    <Compile Include="l.cs" />
+    <Compile Include="m.cs" />
+    <Compile Include="n.cs" />
+    <Compile Include="o.cs" />
+    <Compile Include="p.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="q.cs" />
+    <Compile Include="r.cs" />
+    <Compile Include="s.cs" />
+    <Compile Include="std\allocator-char-.cs" />
+    <Compile Include="std\allocator-double-.cs" />
+    <Compile Include="std\allocator-float-.cs" />
+    <Compile Include="std\allocator-_MKL_Complex16-.cs" />
+    <Compile Include="std\bad_alloc.cs" />
+    <Compile Include="std\bad_array_new_length.cs" />
+    <Compile Include="std\complex-double-.cs" />
+    <Compile Include="std\exception.cs" />
+    <Compile Include="std\less-void-.cs" />
+    <Compile Include="std\Struct0.cs" />
+    <Compile Include="std\Struct1.cs" />
+    <Compile Include="std\Struct10.cs" />
+    <Compile Include="std\Struct11.cs" />
+    <Compile Include="std\Struct12.cs" />
+    <Compile Include="std\Struct13.cs" />
+    <Compile Include="std\Struct14.cs" />
+    <Compile Include="std\Struct15.cs" />
+    <Compile Include="std\Struct16.cs" />
+    <Compile Include="std\Struct17.cs" />
+    <Compile Include="std\Struct18.cs" />
+    <Compile Include="std\Struct19.cs" />
+    <Compile Include="std\Struct2.cs" />
+    <Compile Include="std\Struct20.cs" />
+    <Compile Include="std\Struct21.cs" />
+    <Compile Include="std\Struct22.cs" />
+    <Compile Include="std\Struct23.cs" />
+    <Compile Include="std\Struct24.cs" />
+    <Compile Include="std\Struct25.cs" />
+    <Compile Include="std\Struct26.cs" />
+    <Compile Include="std\Struct27.cs" />
+    <Compile Include="std\Struct28.cs" />
+    <Compile Include="std\Struct29.cs" />
+    <Compile Include="std\Struct3.cs" />
+    <Compile Include="std\Struct30.cs" />
+    <Compile Include="std\Struct31.cs" />
+    <Compile Include="std\Struct32.cs" />
+    <Compile Include="std\Struct33.cs" />
+    <Compile Include="std\Struct34.cs" />
+    <Compile Include="std\Struct35.cs" />
+    <Compile Include="std\Struct36.cs" />
+    <Compile Include="std\Struct37.cs" />
+    <Compile Include="std\Struct38.cs" />
+    <Compile Include="std\Struct39.cs" />
+    <Compile Include="std\Struct4.cs" />
+    <Compile Include="std\Struct40.cs" />
+    <Compile Include="std\Struct41.cs" />
+    <Compile Include="std\Struct42.cs" />
+    <Compile Include="std\Struct43.cs" />
+    <Compile Include="std\Struct44.cs" />
+    <Compile Include="std\Struct45.cs" />
+    <Compile Include="std\Struct46.cs" />
+    <Compile Include="std\Struct47.cs" />
+    <Compile Include="std\Struct48.cs" />
+    <Compile Include="std\Struct49.cs" />
+    <Compile Include="std\Struct5.cs" />
+    <Compile Include="std\Struct50.cs" />
+    <Compile Include="std\Struct51.cs" />
+    <Compile Include="std\Struct6.cs" />
+    <Compile Include="std\Struct7.cs" />
+    <Compile Include="std\Struct8.cs" />
+    <Compile Include="std\Struct9.cs" />
+    <Compile Include="std\tuple--.cs" />
+    <Compile Include="std\tuple-int-.cs" />
+    <Compile Include="std\_Container_base0.cs" />
+    <Compile Include="std\_Exact_args_t.cs" />
+    <Compile Include="std\_Fake_allocator.cs" />
+    <Compile Include="std\_Fake_proxy_ptr_impl.cs" />
+    <Compile Include="std\_Iterator_base0.cs" />
+    <Compile Include="std\_One_then_variadic_args_t.cs" />
+    <Compile Include="std\_Pocma_values.cs" />
+    <Compile Include="std\_Tuple_val-int-.cs" />
+    <Compile Include="std\_Value_init_tag.cs" />
+    <Compile Include="std\_Zero_then_variadic_args_t.cs" />
+    <Compile Include="t.cs" />
+    <Compile Include="u.cs" />
+    <Compile Include="v.cs" />
+    <Compile Include="w.cs" />
+    <Compile Include="x.cs" />
+    <Compile Include="y.cs" />
+    <Compile Include="z.cs" />
+    <Compile Include="__scrt_native_startup_state.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

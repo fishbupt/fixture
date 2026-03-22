@@ -1,0 +1,427 @@
+<UserControl
+	x:Class="AFRCfg.TabGeneral" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:AFRCfg" xmlns:d="http://schemas.microsoft.com/expression/blend/2008">
+	<Grid>
+		<FrameworkElement.Resources>
+			<ResourceDictionary>
+				<Style
+					TargetType="{x:Type TextBlock}"
+					x:Key="{x:Type TextBlock}">
+					<Setter
+						Property="VerticalAlignment"
+						Value="Center" />
+				</Style>
+			</ResourceDictionary>
+		</FrameworkElement.Resources>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<!--未知连接 ID：1-->
+		<GroupBox
+			Name="gBoxTDSettings"
+			Header="Time Domain Settings"
+			Grid.Row="0"
+			Margin="0,10">
+			<StackPanel
+				Margin="0,5">
+				<StackPanel
+					Margin="0,5"
+					Orientation="Horizontal"
+					VerticalAlignment="Top">
+					<!--未知连接 ID：2-->
+					<CheckBox
+						Name="chekboxFirstAlias"
+						VerticalAlignment="Center"
+						Content="Use Full Alias Free 1/(freq.step)" />
+				</StackPanel>
+				<StackPanel
+					Margin="0,5"
+					Orientation="Horizontal"
+					VerticalAlignment="Top">
+					<!--未知连接 ID：3-->
+					<CheckBox
+						Name="checkboxTdSettingsManualOn"
+						Content="Manual Start Time: "
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：4-->
+					<TextBox
+						Name="textboxTdStartTime"
+						Width="100"
+						VerticalAlignment="Center"
+						Margin="5,0,0,0"
+						IsEnabled="{Binding ElementName=checkboxTdSettingsManualOn, Path=IsChecked}" />
+					<TextBlock
+						Text="ns, Stop Time:"
+						Margin="2,0,0,0"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：5-->
+					<TextBox
+						Name="textboxTdStopTime"
+						Width="100"
+						VerticalAlignment="Center"
+						Margin="5,0,0,0"
+						IsEnabled="{Binding ElementName=checkboxTdSettingsManualOn, Path=IsChecked}" />
+					<TextBlock
+						Text="ns"
+						Margin="2,0,0,0"
+						VerticalAlignment="Center" />
+				</StackPanel>
+				<StackPanel
+					Margin="0,5"
+					VerticalAlignment="Center">
+					<!--未知连接 ID：6-->
+					<CheckBox
+						Name="checkBoxManualWinCoefOn"
+						VerticalContentAlignment="Center">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								Text="Window Coefficient:" />
+							<!--未知连接 ID：7-->
+							<ComboBox
+								Name="cBoxWinCoef"
+								MinWidth="100"
+								SelectedIndex="2"
+								IsEditable="False"
+								Margin="5,0,0,0"
+								IsEnabled="{Binding ElementName=checkBoxManualWinCoefOn, Path=IsChecked}">
+								<ComboBoxItem
+									Content="Maximum" />
+								<ComboBoxItem
+									Content="Wide" />
+								<ComboBoxItem
+									Content="Normal" />
+								<ComboBoxItem
+									Content="Minimum" />
+							</ComboBox>
+						</StackPanel>
+					</CheckBox>
+				</StackPanel>
+				<StackPanel
+					Margin="0,5"
+					VerticalAlignment="Center">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								Width="Auto" />
+							<ColumnDefinition />
+						</Grid.ColumnDefinitions>
+						<StackPanel
+							Orientation="Horizontal"
+							Margin="0,5">
+							<!--未知连接 ID：8-->
+							<CheckBox
+								Name="checkBoxFinalGates"
+								Content="DUT Gate" />
+						</StackPanel>
+						<Grid
+							Column="1"
+							IsEnabled="{Binding ElementName=checkBoxFinalGates, Path=IsChecked}">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									Height="Auto" />
+								<RowDefinition
+									Height="Auto" />
+								<RowDefinition
+									Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									Width="Auto" />
+								<ColumnDefinition
+									Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<!--未知连接 ID：9-->
+							<ComboBox
+								Name="chBoxFinalGatingDomain"
+								Grid.Row="1"
+								Grid.Column="0"
+								MinWidth="100"
+								HorizontalAlignment="Stretch"
+								SelectedIndex="0"
+								IsEditable="False"
+								Margin="8,5"
+								IsEnabled="{Binding ElementName=checkBoxFinalGates, Path=IsChecked}">
+								<ComboBoxItem
+									Content="Single-Ended" />
+								<ComboBoxItem
+									Content="Differential" />
+							</ComboBox>
+							<StackPanel
+								Orientation="Horizontal"
+								Grid.Row="0"
+								Margin="8,3">
+								<TextBlock
+									Text="Coefficient :" />
+								<!--未知连接 ID：10-->
+								<TextBox
+									Name="tBoxFinalDutGatingCoef"
+									Width="100"
+									Margin="2,0,0,0"
+									VerticalAlignment="Center" />
+							</StackPanel>
+							<!--未知连接 ID：11-->
+							<CheckBox
+								Name="ckBoxOnlyRL"
+								Content="Only Reflection Parameters"
+								VerticalAlignment="Center"
+								Grid.Row="0"
+								Grid.Column="1"
+								Margin="8,5"
+								IsChecked="{Binding DUTGatingRLOnly}" />
+							<!--未知连接 ID：12-->
+							<CheckBox
+								Name="ckBoxThruFitting"
+								Grid.Row="1"
+								Grid.Column="1"
+								Margin="8,5"
+								Content="Fitting Thrus at high freq. ranges"
+								IsEnabled="{Binding FittingDUTEnable}"
+								IsChecked="{Binding IsDutFittingChecked}" />
+							<GroupBox
+								Grid.Row="2"
+								Grid.Column="1"
+								Grid.RowSpan="2"
+								Margin="8,2"
+								IsEnabled="{Binding FittingDUTEnable}">
+								<StackPanel
+									Orientation="Horizontal"
+									IsEnabled="{Binding ElementName=ckBoxThruFitting, Path=IsChecked}">
+									<StackPanel
+										Orientation="Horizontal"
+										Margin="5,5">
+										<TextBlock
+											Text="Data Range:" />
+										<TextBox
+											Width="38"
+											Margin="2,0">
+											<TextBox.Text>
+												<Binding
+													Path="HighFreqFitStart">
+													<Binding.ValidationRules>
+														<local:ValidationRealBetweenZeroOne />
+													</Binding.ValidationRules>
+												</Binding>
+											</TextBox.Text>
+										</TextBox>
+										<TextBlock
+											Text="~" />
+										<TextBox
+											Width="38"
+											Margin="2,0">
+											<TextBox.Text>
+												<Binding
+													Path="HighFreqFitStop">
+													<Binding.ValidationRules>
+														<local:ValidationRealBetweenZeroOne />
+													</Binding.ValidationRules>
+												</Binding>
+											</TextBox.Text>
+										</TextBox>
+									</StackPanel>
+									<StackPanel
+										Orientation="Horizontal"
+										Margin="5,5">
+										<TextBlock
+											Text="Merge Point:"
+											MinWidth="80" />
+										<TextBox
+											Width="38"
+											Margin="2,0">
+											<TextBox.Text>
+												<Binding
+													Path="HighFreqMergePt">
+													<Binding.ValidationRules>
+														<local:ValidationRealBetweenZeroOne />
+													</Binding.ValidationRules>
+												</Binding>
+											</TextBox.Text>
+										</TextBox>
+									</StackPanel>
+									<StackPanel
+										Orientation="Horizontal"
+										Margin="5,5">
+										<TextBlock
+											Text="Merge Span:"
+											MinWidth="80" />
+										<TextBox
+											Width="38"
+											Margin="2,0">
+											<TextBox.Text>
+												<Binding
+													Path="HighFreqMergeSpan">
+													<Binding.ValidationRules>
+														<local:ValidationRealBetweenZeroOne />
+													</Binding.ValidationRules>
+												</Binding>
+											</TextBox.Text>
+										</TextBox>
+									</StackPanel>
+								</StackPanel>
+							</GroupBox>
+							<Grid
+								Row="2"
+								Column="0"
+								Margin="8,2">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										Width="Auto" />
+									<ColumnDefinition />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Text="Cal Standard :"
+									VerticalAlignment="Center" />
+								<!--未知连接 ID：13-->
+								<ComboBox
+									Name="cBoxDutStandard"
+									Grid.Column="1"
+									Width="80"
+									Height="25"
+									SelectedIndex="0"
+									IsEditable="False"
+									IsEnabled="{Binding ElementName=checkBoxFinalGates, Path=IsChecked}">
+									<ComboBoxItem
+										Content="Auto" />
+									<ComboBoxItem
+										Content="2xThru" />
+									<ComboBoxItem
+										Content="Open" />
+									<ComboBoxItem
+										Content="Short" />
+								</ComboBox>
+							</Grid>
+						</Grid>
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+		</GroupBox>
+		<GroupBox
+			Header="Wizard Tab 3, Edit Window, Measured Fixture Impedance Iteration"
+			Grid.Row="1"
+			Margin="0,10">
+			<StackPanel
+				Margin="0,5">
+				<StackPanel
+					Orientation="Vertical"
+					Margin="0,5,0,0">
+					<!--未知连接 ID：14-->
+					<CheckBox
+						Name="checkboxAutoIterate"
+						Content="Automatically iterate when 'Impedance Method Auto' is checked"
+						Margin="0,5"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：15-->
+					<CheckBox
+						Name="chkboxAutoIterateWithZ"
+						Content="Automatically iterate when Calibration Reference Z0 is set to System Z0 or custom value"
+						Margin="0,5"
+						VerticalAlignment="Center" />
+				</StackPanel>
+				<StackPanel
+					Orientation="Horizontal"
+					Margin="0,5">
+					<TextBlock
+						Text="Tolerance:"
+						Width="140" />
+					<!--未知连接 ID：16-->
+					<TextBox
+						Name="textboxFixtureImpedanceIterationTolerance"
+						Width="100" />
+					<TextBlock
+						Text="Ohms"
+						Margin="12,0" />
+				</StackPanel>
+				<StackPanel
+					Orientation="Horizontal"
+					Margin="0,5,0,0">
+					<TextBlock
+						Text="Number of Iterations:"
+						Width="140" />
+					<!--未知连接 ID：17-->
+					<TextBox
+						Name="textboxFixtureImpedanceNumberOfIterations"
+						Width="100" />
+					<!--未知连接 ID：18-->
+					<CheckBox
+						Name="checkboxFineTune"
+						Content="Fine-Tune the Impedance Matching"
+						Margin="12,5"
+						VerticalAlignment="Center"
+						Width="304" />
+				</StackPanel>
+				<StackPanel
+					Orientation="Horizontal"
+					Margin="0,5,0,0">
+					<!--未知连接 ID：19-->
+					<CheckBox
+						Name="checkboxFixedDUTIMC"
+						Content="Impedance Correction for DUT Measurement Fixture"
+						Margin="0,5"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：20-->
+					<CheckBox
+						Name="checkboxEnhancedImpIteration"
+						Content="Enhanced Impedance Iteration"
+						Width="221"
+						Margin="12,5" />
+				</StackPanel>
+			</StackPanel>
+		</GroupBox>
+		<GroupBox
+			Header="AFR Mode Conversion"
+			Grid.Row="2"
+			Margin="0,10">
+			<!--未知连接 ID：21-->
+			<CheckBox
+				Name="checkboxModelConversion"
+				Content="Enable AFR mode conversion"
+				Margin="0,6" />
+		</GroupBox>
+		<GroupBox
+			Header="PLTS GUI"
+			Grid.Row="3"
+			Margin="0,10"
+			Visibility="Collapsed">
+			<!--未知连接 ID：22-->
+			<CheckBox
+				Name="checkboxShowAFRCfgMenuInPLTS"
+				Content="In PLTS, show menu item [Utilities] &gt; [Automatic Fixture Removal] &gt; [Advanced AFR Configure...]"
+				Margin="0,10" />
+		</GroupBox>
+		<Grid
+			Row="4">
+			<!--未知连接 ID：23-->
+			<Button
+				Content="Restore Defaults"
+				Grid.Row="2"
+				HorizontalAlignment="Right"
+				Height="28"
+				Width="130"
+				Margin="5,5,220,5" />
+			<!--未知连接 ID：24-->
+			<Button
+				Content="Apply"
+				Grid.Row="1"
+				HorizontalAlignment="Right"
+				Height="28"
+				Width="100"
+				Margin="5,5,110,5" />
+			<!--未知连接 ID：25-->
+			<Button
+				Content="Exit"
+				Grid.Row="1"
+				HorizontalAlignment="Right"
+				Height="28"
+				Width="100"
+				Margin="5" />
+		</Grid>
+	</Grid>
+</UserControl>

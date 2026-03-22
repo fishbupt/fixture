@@ -1,0 +1,69 @@
+<Window
+	x:Class="AFR.UI.WndTransPortZBeforeSaveFixtureFiles" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	Height="188"
+	Width="740"
+	Title="AFR Save Fixture"
+	Background="{DynamicResource SystemColors.ControlBrushKey}"
+	WindowStyle="ToolWindow"
+	FontSize="14"
+	WindowStartupLocation="CenterOwner" xmlns:ui="clr-namespace:AFR.UI">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<Grid>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="*" />
+			</Grid.ColumnDefinitions>
+			<Image
+				Grid.Column="0"
+				Source="images/messagebox_warning_32x32.png"
+				Stretch="None"
+				Margin="20" />
+			<StackPanel
+				Grid.Column="1"
+				VerticalAlignment="Center">
+				<TextBlock
+					Text="Port Z not the same for all ports.  Do you want to normalize data to &quot;System Z0&quot;?" />
+				<!--未知连接 ID：1-->
+				<RadioButton
+					IsChecked="True"
+					Content="Yes, normalize data to &quot;System Z0&quot; and save."
+					Margin="0,10,0,0" />
+				<!--未知连接 ID：2-->
+				<RadioButton
+					Content="No, just save. (I know that the file is technically not correct.)"
+					Margin="0,5,0,0" />
+				<!--未知连接 ID：3-->
+				<RadioButton
+					Content="Do not save."
+					Margin="0,5,0,0" />
+			</StackPanel>
+		</Grid>
+		<!--未知连接 ID：4-->
+		<Button
+			Grid.Row="1"
+			Width="100"
+			Height="28"
+			Content="OK"
+			HorizontalAlignment="Right"
+			VerticalAlignment="Center"
+			Margin="4,4,110,4" />
+		<!--未知连接 ID：5-->
+		<Button
+			Grid.Row="1"
+			Margin="4"
+			Width="100"
+			Height="28"
+			Content="Cancel"
+			HorizontalAlignment="Right"
+			VerticalAlignment="Center"
+			IsCancel="True" />
+	</Grid>
+</Window>

@@ -1,0 +1,231 @@
+<UserControl
+	x:Class="AFR.UI.UCtrlCalculatedFixtureChar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:AFR.UI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008">
+	<!--未知连接 ID：1-->
+	<StackPanel
+		Name="stackpanelCalcCharsFixtureAB">
+		<GroupBox
+			Header="Impedance"
+			Height="80">
+			<StackPanel
+				Orientation="Horizontal"
+				HorizontalAlignment="Center">
+				<StackPanel
+					Orientation="Horizontal"
+					VerticalAlignment="Center">
+					<!--未知连接 ID：2-->
+					<local:IllustrationFixtureA
+						Name="illusFixtureA"
+						MinHeight="44" />
+					<Grid
+						MinHeight="44"
+						Margin="5,0,0,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition />
+							<ColumnDefinition />
+						</Grid.ColumnDefinitions>
+						<Grid
+							Column="0"
+							VerticalAlignment="Center"
+							Margin="5,0,0,0">
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<!--未知连接 ID：3-->
+							<TextBlock
+								Name="textblockZ1"
+								Text="Diff. ZA:"
+								Grid.Row="0"
+								MinHeight="22"
+								TextAlignment="Right"
+								VerticalAlignment="Center" />
+							<!--未知连接 ID：4-->
+							<TextBlock
+								Name="textblockZ3"
+								Text="Comn. ZA:"
+								Grid.Row="1"
+								MinHeight="22"
+								TextAlignment="Right"
+								VerticalAlignment="Center" />
+						</Grid>
+						<Grid
+							Column="1"
+							VerticalAlignment="Center">
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<!--未知连接 ID：5-->
+							<TextBox
+								Name="textboxZ1"
+								Grid.Row="0"
+								MinHeight="21"
+								VerticalAlignment="Center"
+								Width="68"
+								Margin="0,0,0,1" />
+							<!--未知连接 ID：6-->
+							<TextBox
+								Name="textboxZ3"
+								Grid.Row="1"
+								MinHeight="21"
+								VerticalAlignment="Center"
+								Width="68"
+								Margin="0,1,0,0" />
+						</Grid>
+					</Grid>
+				</StackPanel>
+				<!--未知连接 ID：7-->
+				<StackPanel
+					Name="stackpanelZ2Z4"
+					Orientation="Horizontal"
+					VerticalAlignment="Center">
+					<Grid
+						MinHeight="44">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								Width="Auto" />
+							<ColumnDefinition
+								Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<Grid
+							Column="0"
+							VerticalAlignment="Center"
+							Margin="5,0,0,0">
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<!--未知连接 ID：8-->
+							<TextBlock
+								Name="textblockZ2"
+								Text="Diff. ZB:"
+								Grid.Row="0"
+								MinHeight="22"
+								TextAlignment="Right"
+								VerticalAlignment="Center" />
+							<!--未知连接 ID：9-->
+							<TextBlock
+								Name="textblockZ4"
+								Text="Comn. ZB:"
+								Grid.Row="1"
+								MinHeight="22"
+								TextAlignment="Right"
+								VerticalAlignment="Center" />
+						</Grid>
+						<Grid
+							Column="1"
+							VerticalAlignment="Center">
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<!--未知连接 ID：10-->
+							<TextBox
+								Name="textboxZ2"
+								Grid.Row="0"
+								MinHeight="21"
+								VerticalAlignment="Center"
+								Width="68"
+								Margin="0,0,0,1" />
+							<!--未知连接 ID：11-->
+							<TextBox
+								Name="textboxZ4"
+								Grid.Row="1"
+								MinHeight="21"
+								VerticalAlignment="Center"
+								Width="68"
+								Margin="0,1,0,0" />
+						</Grid>
+					</Grid>
+					<!--未知连接 ID：12-->
+					<local:IllustrationFixtureB
+						Name="illusFixtureB"
+						Margin="5,0,0,0"
+						MinHeight="44" />
+				</StackPanel>
+			</StackPanel>
+		</GroupBox>
+		<!--未知连接 ID：13-->
+		<GroupBox
+			Name="groupboxLength"
+			Header="Length"
+			Margin="0,5,0,0">
+			<Grid>
+				<StackPanel
+					Orientation="Horizontal"
+					Margin="0,2"
+					HorizontalAlignment="Center">
+					<!--未知连接 ID：14-->
+					<TextBlock
+						Name="textblockLenA"
+						VerticalAlignment="Center"
+						Text="Fixture A " />
+					<!--未知连接 ID：15-->
+					<TextBox
+						Name="textboxLenA"
+						VerticalAlignment="Center"
+						Width="75" />
+					<!--未知连接 ID：16-->
+					<TextBlock
+						Name="textblockAunit"
+						VerticalAlignment="Center"
+						Text=" ns" />
+					<!--未知连接 ID：17-->
+					<TextBlock
+						Name="textblockSignPlusAT"
+						VerticalAlignment="Center"
+						Text=" + " />
+					<!--未知连接 ID：18-->
+					<TextBlock
+						Name="textblockLenT"
+						VerticalAlignment="Center"
+						Text="Thru " />
+					<!--未知连接 ID：19-->
+					<TextBox
+						Name="textboxLenT"
+						VerticalAlignment="Center"
+						Width="75" />
+					<!--未知连接 ID：20-->
+					<TextBlock
+						Name="textblockLenTunit"
+						VerticalAlignment="Center"
+						Text=" ns" />
+					<!--未知连接 ID：21-->
+					<TextBlock
+						Name="textblockSignPlusTB"
+						VerticalAlignment="Center"
+						Text=" + " />
+					<!--未知连接 ID：22-->
+					<TextBlock
+						Name="textblockLenB"
+						VerticalAlignment="Center"
+						Text="Fixture B " />
+					<!--未知连接 ID：23-->
+					<TextBox
+						Name="textboxLenB"
+						VerticalAlignment="Center"
+						Width="75" />
+					<!--未知连接 ID：24-->
+					<TextBlock
+						Name="textblockLenBunit"
+						VerticalAlignment="Center"
+						Text=" ns" />
+					<!--未知连接 ID：25-->
+					<TextBlock
+						Name="textblockSignEqual"
+						VerticalAlignment="Center"
+						Text=" = " />
+					<!--未知连接 ID：26-->
+					<TextBlock
+						Name="textblockLenATB"
+						VerticalAlignment="Center" />
+					<!--未知连接 ID：27-->
+					<TextBlock
+						Name="textblockLenATBunit"
+						VerticalAlignment="Center"
+						Text=" ns" />
+				</StackPanel>
+			</Grid>
+		</GroupBox>
+	</StackPanel>
+</UserControl>

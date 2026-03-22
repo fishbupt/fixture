@@ -1,0 +1,9 @@
+﻿using System;
+using System.Runtime.CompilerServices;
+
+// Token: 0x02000006 RID: 6
+[NativeCppClass]
+[UnsafeValueType]
+internal struct h
+{
+}

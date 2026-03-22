@@ -1,0 +1,16 @@
+﻿using System;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace std
+{
+	// Token: 0x02000076 RID: 118
+	[UnsafeValueType]
+	[NativeCppClass]
+	[StructLayout(LayoutKind.Sequential, Size = 16)]
+	internal struct Struct19
+	{
+		// Token: 0x04000202 RID: 514
+		private double a;
+	}
+}

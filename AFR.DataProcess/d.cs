@@ -1,0 +1,9 @@
+﻿using System;
+using System.Runtime.CompilerServices;
+
+// Token: 0x02000002 RID: 2
+[NativeCppClass]
+[UnsafeValueType]
+internal struct d
+{
+}
